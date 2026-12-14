@@ -155,3 +155,17 @@ def contar_inscritos():
         falhou(e)
     finally:
         conn.close()
+
+
+def apagar_inscrito(email):
+    """Apaga só a linha desse e-mail (se existir). Quem foi convidado fica na lista:
+    o banco zera `convidado_por` deles (ON DELETE SET NULL) e a origem continua "indicacao"."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        conn.execute("DELETE FROM inscritos WHERE email = ?", (email,))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()

@@ -16,6 +16,7 @@ EMAIL_REGEX = r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}"
 MSG_INVALIDO = "Confira o e-mail. O formato certo é voce@exemplo.com."
 MSG_REPETIDO = "Este e-mail já está na lista. Agora é só esperar!"
 MSG_SUCESSO = "Pronto, você está na lista! Vamos avisar por e-mail quando o StudyFlow chegar."
+MSG_EXCLUIDO = "Pronto. Se este e-mail estava na lista, os dados foram apagados."
 MSG_INDISPONIVEL = "Não foi possível fazer sua inscrição. Tente de novo em instantes."
 
 
@@ -94,3 +95,19 @@ async def criar_inscrito(request: Request):
 @app.get("/api/inscritos/total")
 async def total():
     return {"total": await run_in_threadpool(banco.contar_inscritos)}
+
+
+@app.post("/api/exclusao")
+async def excluir(request: Request):
+    # Mesma leitura e limpeza do e-mail da inscrição.
+    try:
+        corpo = await request.json()
+    except Exception:
+        return erro(422, "email_invalido", MSG_INVALIDO)
+    email = normalizar(corpo.get("email") if isinstance(corpo, dict) else None)
+    if email is None:
+        return erro(422, "email_invalido", MSG_INVALIDO)
+
+    await run_in_threadpool(banco.apagar_inscrito, email)
+    # A resposta é igual esteja o e-mail na lista ou não. O e-mail não vai para o registro.
+    return {"mensagem": MSG_EXCLUIDO}
