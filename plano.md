@@ -265,13 +265,13 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
 | 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
 | 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
-| 4 | Primeira tela com visual novo | Dev Front | 3 | em teste | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
-| 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
+| 4 | Primeira tela com visual novo | Dev Front | 3 | pronta | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
+| 5 | Benefícios em cartões com ícones | Dev Front | 4 | fazendo | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
-| 10 | Publicação na Vercel | Dev Back | 3, 9 | fazendo | — |
+| 10 | Publicação na Vercel | Dev Back | 3, 9 | fazendo | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
 | 11 | API sem CORS | Dev Back | 10 | a fazer | — |
 | 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
 | 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
@@ -354,10 +354,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] O formulário aparece inteiro sem rolar em 360 x 740 e em 1280 x 800.
-- [ ] Não há rolagem horizontal nesses tamanhos.
-- [ ] Só há cores do briefing, também no exemplo dentro do campo.
-- [ ] Os textos não mudaram, e o contraste é de pelo menos 4,5:1.
+- [x] O formulário aparece inteiro sem rolar em 360 x 740 e em 1280 x 800.
+- [x] Não há rolagem horizontal nesses tamanhos.
+- [x] Só há cores do briefing, também no exemplo dentro do campo.
+- [x] Os textos não mudaram, e o contraste é de pelo menos 4,5:1.
 
 #### 5. Benefícios em cartões com ícones
 
@@ -436,7 +436,7 @@ Pronto quando:
 
 - **Quem:** Dev Back
 - **O que fazer:** Adicionar a configuração da seção 6.2, para site e API saírem no mesmo endereço. O código pode ser feito já. O merge espera a prévia da Vercel, que depende do projeto e do banco criados pelo Gabriel.
-- **Arquivos:** `api/index.py`, `vercel.json`, `.python-version`, `requirements.txt` da raiz
+- **Arquivos:** `api/index.py`, `vercel.json`, `.python-version`, `requirements.txt` da raiz (lista completa) e `backend/requirements.txt` (aponta para a raiz)
 - **Branch:** `feat/publicacao-vercel`
 - **Depende de:** tarefas 3 e 9
 
