@@ -267,13 +267,13 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | pronta | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | pronta | [#11](https://github.com/GabeAugust/studyflow/pull/11) |
-| 6 | Animações leves | Dev Front | 5 | fazendo | — |
+| 6 | Animações leves | Dev Front | 5 | fazendo | [#13](https://github.com/GabeAugust/studyflow/pull/13) |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | em teste | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
-| 11 | API sem CORS | Dev Back | 10 | em teste | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
-| 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
+| 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
+| 12 | API: código e chave do convite | Dev Back | 10 | fazendo | — |
 | 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
 | 14 | API: consulta de convites | Dev Back | 13 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
@@ -459,8 +459,8 @@ Situação: o código está na `main` e as páginas abrem em https://studyflow-o
 
 Pronto quando:
 
-- [ ] O site público e o projeto local continuam funcionando.
-- [ ] A API não responde mais com o cabeçalho `Access-Control-Allow-Origin`.
+- [x] O site público e o projeto local continuam funcionando.
+- [x] A API não responde mais com o cabeçalho `Access-Control-Allow-Origin`.
 
 ### Etapa C: Crescimento
 
