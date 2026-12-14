@@ -279,7 +279,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 14 | API: consulta de convites | Dev Back | 16 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
-| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | fazendo | — |
+| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | em teste | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
 | 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
 | 21 | Página de privacidade | Dev Front | 20 | a fazer | — |
