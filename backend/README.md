@@ -15,7 +15,7 @@ python3 -m venv .venv
 .venv/bin/uvicorn main:app --port 8000
 ```
 
-O banco `studyflow.db` é criado ao lado do `main.py` na primeira vez.
+O banco `studyflow.db` (SQLite) é criado ao lado do `main.py` na primeira vez. O código dele fica em `banco.py`.
 
 ## Exemplos com curl
 
@@ -33,9 +33,17 @@ Ver o total (200):
 curl http://127.0.0.1:8000/api/inscritos/total
 ```
 
+## Atenção: banco local da versão 1
+
+A tabela `inscritos` mudou na versão 2. Se você já rodou a API da versão 1, o arquivo `backend/studyflow.db` tem o formato antigo e a API não vai conseguir salvar. Ele só tinha dados de teste: pare a API e apague só esse arquivo, dentro da sua pasta `backend/`.
+
+```bash
+rm studyflow.db
+```
+
 ## Zerar o banco local
 
-Pare a API e apague o arquivo. Ele volta vazio na próxima vez que a API iniciar.
+Pare a API e apague o arquivo. Ele volta vazio, com o formato novo, na próxima vez que a API iniciar.
 
 ```bash
 rm studyflow.db
