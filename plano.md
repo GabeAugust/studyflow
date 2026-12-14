@@ -270,8 +270,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
-| 9 | Resposta clara quando o banco falha | Dev Back | 8 | em teste | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
-| 10 | Publicação na Vercel | Dev Back | 3, 9 | a fazer | — |
+| 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
+| 10 | Publicação na Vercel | Dev Back | 3, 9 | fazendo | — |
 | 11 | API sem CORS | Dev Back | 10 | a fazer | — |
 | 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
 | 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
@@ -428,14 +428,14 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Com `VERCEL=1` e sem `DATABASE_URL`, as duas rotas respondem `503` e nenhum arquivo de banco é criado.
-- [ ] Com `DATABASE_URL` de um banco desligado, a resposta é `503`, sem detalhe do erro.
-- [ ] Quando o banco volta, a API funciona sem reiniciar.
+- [x] Com `VERCEL=1` e sem `DATABASE_URL`, as duas rotas respondem `503` e nenhum arquivo de banco é criado.
+- [x] Com `DATABASE_URL` de um banco desligado, a resposta é `503`, sem detalhe do erro.
+- [x] Quando o banco volta, a API funciona sem reiniciar.
 
 #### 10. Publicação na Vercel
 
 - **Quem:** Dev Back
-- **O que fazer:** Adicionar a configuração da seção 6.2, para site e API saírem no mesmo endereço. Depende também do projeto e do banco criados pelo Gabriel na Vercel.
+- **O que fazer:** Adicionar a configuração da seção 6.2, para site e API saírem no mesmo endereço. O código pode ser feito já. O merge espera a prévia da Vercel, que depende do projeto e do banco criados pelo Gabriel.
 - **Arquivos:** `api/index.py`, `vercel.json`, `.python-version`, `requirements.txt` da raiz
 - **Branch:** `feat/publicacao-vercel`
 - **Depende de:** tarefas 3 e 9
