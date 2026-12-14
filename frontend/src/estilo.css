@@ -114,3 +114,11 @@ footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
   .cartao-beneficio:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }
   .cartao-beneficio:active { transform: scale(0.98); }
 }
+
+/* Bloco do convite (dentro do cartão do formulário) */
+.convite { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(15, 23, 42, 0.12); }
+.convite h2 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 8px; }
+.convite p { margin: 0 0 12px; }
+.convite input { margin-bottom: 0; font-size: 0.95rem; }
+/* Rótulo só para leitor de tela */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
