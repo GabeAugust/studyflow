@@ -271,7 +271,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
-| 10 | Publicação na Vercel | Dev Back | 3, 9 | em teste | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
+| 10 | Publicação na Vercel | Dev Back | 3, 9 | pronta | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | fazendo | — |
@@ -444,10 +444,10 @@ Pronto quando:
 
 - [x] A prévia da Vercel no PR termina sem erro.
 - [x] Depois do merge, `/`, `/painel` e `/api/inscritos/total` abrem no endereço público.
-- [ ] Uma inscrição de teste continua salva depois de uma nova publicação.
+- [x] Uma inscrição de teste continua salva depois de uma nova publicação.
 - [x] Nenhum segredo está no código ou no histórico do GitHub.
 
-Situação: o banco Neon está ligado, e o site público guarda inscrições em https://studyflow-one-coral.vercel.app. O QA fecha a tarefa com uma inscrição de teste, conferida depois de uma nova publicação. Os e-mails de teste `qa-…@exemplo.com` são apagados na tarefa 16, que cria a exclusão.
+Situação: aprovada pelo QA em https://studyflow-one-coral.vercel.app. Ficaram no banco dois e-mails de teste, `qa-b1@exemplo.com` e `qa-b2@exemplo.com`. Eles são apagados na tarefa 16, que cria a exclusão.
 
 #### 11. API sem CORS
 
