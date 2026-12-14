@@ -270,7 +270,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
-| 9 | Resposta clara quando o banco falha | Dev Back | 8 | fazendo | — |
+| 9 | Resposta clara quando o banco falha | Dev Back | 8 | em teste | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | a fazer | — |
 | 11 | API sem CORS | Dev Back | 10 | a fazer | — |
 | 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
