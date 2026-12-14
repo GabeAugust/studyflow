@@ -1,4 +1,5 @@
-"""Banco de dados SQLite do StudyFlow."""
+"""Banco de dados do StudyFlow: Postgres (Neon) com DATABASE_URL, senão SQLite."""
+import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,11 +23,44 @@ class EmailRepetido(Exception):
     """O e-mail já está na lista."""
 
 
+class Conexao:
+    """Esconde a diferença entre os bancos. O SQL é escrito com '?' nos dois."""
+
+    def __init__(self, conn, postgres):
+        self.conn = conn
+        self.postgres = postgres
+
+    def execute(self, sql, params=()):
+        if self.postgres:
+            sql = sql.replace("?", "%s")  # o Postgres usa %s no lugar de ?
+        return self.conn.execute(sql, params)
+
+    def commit(self):
+        self.conn.commit()
+
+    def close(self):
+        self.conn.close()
+
+
 def conectar():
     """Abre uma conexão. Quem chamou precisa fechar no fim do pedido."""
+    url = os.environ.get("DATABASE_URL")
+    if url:
+        import psycopg  # só é preciso quando há DATABASE_URL
+
+        # prepare_threshold=None: a conexão do Neon é compartilhada.
+        return Conexao(psycopg.connect(url, prepare_threshold=None), True)
     conn = sqlite3.connect(CAMINHO, timeout=10)
     conn.execute("PRAGMA foreign_keys = ON")  # o SQLite deixa isso desligado por padrão
-    return conn
+    return Conexao(conn, False)
+
+
+def e_conflito_do_email(erro):
+    """Diz se o erro é só de e-mail repetido (e não de outra restrição)."""
+    if isinstance(erro, sqlite3.IntegrityError):
+        return "inscritos.email" in str(erro)
+    # Postgres: UniqueViolation traz o nome da restrição (chave primária).
+    return getattr(getattr(erro, "diag", None), "constraint_name", None) == "inscritos_pkey"
 
 
 def criar_tabela():
@@ -46,9 +80,9 @@ def inserir_inscrito(email):
     try:
         conn.execute("INSERT INTO inscritos (email, criado_em) VALUES (?, ?)", (email, agora))
         conn.commit()
-    except sqlite3.IntegrityError as e:
-        # Só o conflito na coluna do e-mail é "repetido". Outros erros sobem.
-        if "inscritos.email" in str(e):
+    except Exception as e:
+        # Só o conflito do e-mail é "repetido". Outros erros sobem.
+        if type(e).__name__ in ("IntegrityError", "UniqueViolation") and e_conflito_do_email(e):
             raise EmailRepetido() from None
         raise
     finally:

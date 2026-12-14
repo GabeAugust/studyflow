@@ -17,6 +17,17 @@ python3 -m venv .venv
 
 O banco `studyflow.db` (SQLite) é criado ao lado do `main.py` na primeira vez. O código dele fica em `banco.py`.
 
+## Banco: SQLite ou Postgres (Neon)
+
+- Sem a variável `DATABASE_URL`, a API usa o SQLite local (`studyflow.db`).
+- Com `DATABASE_URL`, a API usa o Postgres desse endereço. Exemplo falso, só para mostrar o formato:
+
+```bash
+DATABASE_URL="postgresql://usuario:senha@servidor.exemplo.com/banco" .venv/bin/uvicorn main:app --port 8000
+```
+
+Nunca coloque o endereço real do banco no código nem no GitHub.
+
 ## Exemplos com curl
 
 Criar inscrição (201, 422 ou 409):
