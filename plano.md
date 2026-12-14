@@ -263,7 +263,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | # | Tarefa | Quem | Depende de | Estado | PR |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
-| 2 | Formulário em React | Dev Front | 1 | fazendo | — |
+| 2 | Formulário em React | Dev Front | 1 | em teste | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
 | 3 | Painel em React | Dev Front | 2 | a fazer | — |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
