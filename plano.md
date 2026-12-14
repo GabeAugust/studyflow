@@ -274,11 +274,11 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | pronta | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
-| 13 | API: origem da inscrição | Dev Back | 12 | fazendo | — |
-| 14 | API: consulta de convites | Dev Back | 13 | a fazer | — |
+| 13 | API: origem da inscrição | Dev Back | 12 | fazendo | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
+| 16 | API: exclusão de dados | Dev Back | 13 | a fazer | — |
+| 14 | API: consulta de convites | Dev Back | 16 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
-| 16 | API: exclusão de dados | Dev Back | 15 | a fazer | — |
-| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | fazendo | — |
+| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | em teste | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | a fazer | — |
 | 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
@@ -286,7 +286,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 22 | Formulário de exclusão | Dev Front | 16, 21 | a fazer | — |
 | 23 | Ícone do site | Dev Front | 22 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
-| 25 | API: entrada no painel com senha | Dev Back | 16 | a fazer | — |
+| 25 | API: entrada no painel com senha | Dev Back | 15 | a fazer | — |
 | 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
 | 27 | API: números do painel | Dev Back | 26 | a fazer | — |
 | 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
@@ -498,7 +498,7 @@ Pronto quando:
 - **O que fazer:** Criar `POST /api/convites`.
 - **Arquivos:** `backend/main.py`, `backend/banco.py`
 - **Branch:** `feat/api-convites`
-- **Depende de:** tarefa 13
+- **Depende de:** tarefa 16
 
 Pronto quando:
 
@@ -526,7 +526,9 @@ Pronto quando:
 - **O que fazer:** Criar `POST /api/exclusao`.
 - **Arquivos:** `backend/main.py`, `backend/banco.py`
 - **Branch:** `feat/api-exclusao`
-- **Depende de:** tarefa 15
+- **Depende de:** tarefa 13
+
+Vem antes das tarefas 14 e 15, para os e-mails de teste saírem logo do banco público.
 
 Pronto quando:
 
@@ -656,7 +658,7 @@ Pronto quando:
 - **O que fazer:** Criar `POST /api/painel/entrar` e `POST /api/painel/sair`, com a sessão da seção 7.3.
 - **Arquivos:** `backend/main.py`, `backend/painel.py`, `backend/banco.py`
 - **Branch:** `feat/api-painel-entrada`
-- **Depende de:** tarefa 16
+- **Depende de:** tarefa 15
 
 Pronto quando:
 
