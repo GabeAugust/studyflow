@@ -443,11 +443,11 @@ Pronto quando:
 Pronto quando:
 
 - [x] A prévia da Vercel no PR termina sem erro.
-- [ ] Depois do merge, `/`, `/painel` e `/api/inscritos/total` abrem no endereço público.
+- [x] Depois do merge, `/`, `/painel` e `/api/inscritos/total` abrem no endereço público.
 - [ ] Uma inscrição de teste continua salva depois de uma nova publicação.
 - [x] Nenhum segredo está no código ou no histórico do GitHub.
 
-Situação: o código está na `main` e as páginas abrem em https://studyflow-one-coral.vercel.app. A API responde `503` até o banco Neon ser ligado ao projeto. Só então os itens abertos podem ser testados, e a tarefa fica pronta.
+Situação: o banco Neon está ligado, e o site público guarda inscrições em https://studyflow-one-coral.vercel.app. O QA fecha a tarefa com uma inscrição de teste, conferida depois de uma nova publicação. Os e-mails de teste `qa-…@exemplo.com` são apagados na tarefa 16, que cria a exclusão.
 
 #### 11. API sem CORS
 
@@ -534,6 +534,7 @@ Pronto quando:
 - [ ] A resposta é igual para e-mail que não está na lista.
 - [ ] Os amigos convidados continuam na lista, com a origem `indicacao`.
 - [ ] E-mail inválido responde `422`.
+- [ ] No endereço público, os e-mails de teste `qa-…@exemplo.com` foram apagados por essa rota.
 
 #### 17. Bloco do convite depois da inscrição
 
@@ -663,6 +664,8 @@ Pronto quando:
 - [ ] Senha errada ou vazia responde `401`.
 - [ ] Sem `PAINEL_SENHA`, a resposta é `503`.
 - [ ] Sair apaga a sessão no banco.
+
+**Antes do merge:** avisar o Gabriel e esperar a resposta, porque ele vai trocar a senha do painel na Vercel.
 
 #### 26. API: limite de tentativas
 
