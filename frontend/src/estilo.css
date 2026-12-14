@@ -21,7 +21,8 @@ h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 16px; }
     radial-gradient(420px 280px at 0% 100%, rgba(16, 185, 129, 0.12), transparent 70%),
     #0F172A;
 }
-.hero .container { max-width: 1080px; }
+/* Topo, benefícios e rodapé têm a mesma largura (o painel segue com 960 px) */
+.hero .container, .beneficios, footer .container { max-width: 1080px; }
 .hero-grade { display: grid; gap: 24px; }
 .marca { margin: 0; font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
 .marca::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #10B981; }
@@ -59,12 +60,20 @@ button:disabled { cursor: progress; } /* sem opacidade: o texto "Enviando..." ma
 .mensagem.sucesso { border-left-color: #10B981; background: rgba(16, 185, 129, 0.12); }
 
 /* Benefícios */
-.beneficios { padding-top: 40px; padding-bottom: 40px; }
-.beneficios h2 { font-size: 1.5rem; margin: 0 0 24px; }
+.beneficios { padding-top: 48px; padding-bottom: 56px; }
+.beneficios h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 24px; }
 .beneficios ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.beneficios li { border-top: 4px solid #10B981; padding: 16px; background: rgba(15, 23, 42, 0.04); border-radius: 8px; }
-.beneficios h3 { margin: 0 0 8px; }
-.beneficios p { margin: 0; }
+.cartao-beneficio {
+  padding: 24px; background: #fff; border-radius: 16px; border-top: 4px solid #10B981;
+  border-right: 1px solid rgba(15, 23, 42, 0.12); border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  border-left: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.icone {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px;
+  border-radius: 14px; color: #4F46E5; background: rgba(79, 70, 229, 0.1);
+}
+.cartao-beneficio h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.cartao-beneficio p { margin: 0; }
 
 footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
 
