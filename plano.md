@@ -262,14 +262,14 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 
 | # | Tarefa | Quem | Depende de | Estado | PR |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Projeto React com a landing page igual à atual | Dev Front | — | fazendo | — |
+| 1 | Projeto React com a landing page igual à atual | Dev Front | — | em teste | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
 | 2 | Formulário em React | Dev Front | 1 | a fazer | — |
 | 3 | Painel em React | Dev Front | 2 | a fazer | — |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
-| 7 | Banco em arquivo próprio | Dev Back | — | em teste | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
-| 8 | API ligada ao Neon | Dev Back | 7 | a fazer | — |
+| 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
+| 8 | API ligada ao Neon | Dev Back | 7 | fazendo | — |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | a fazer | — |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | a fazer | — |
 | 11 | API sem CORS | Dev Back | 10 | a fazer | — |
@@ -399,10 +399,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] As duas rotas respondem como na seção 5.
-- [ ] Dois envios ao mesmo tempo do mesmo e-mail dão um `201` e um `409`.
-- [ ] O total continua igual depois de reiniciar a API.
-- [ ] O README avisa que é preciso apagar o banco local da versão 1.
+- [x] As duas rotas respondem como na seção 5.
+- [x] Dois envios ao mesmo tempo do mesmo e-mail dão um `201` e um `409`.
+- [x] O total continua igual depois de reiniciar a API.
+- [x] O README avisa que é preciso apagar o banco local da versão 1.
 
 #### 8. API ligada ao Neon
 
