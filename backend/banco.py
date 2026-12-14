@@ -1,4 +1,5 @@
 """Banco de dados do StudyFlow: Postgres (Neon) com DATABASE_URL, senão SQLite."""
+import logging
 import os
 import sqlite3
 from datetime import datetime, timezone
@@ -23,6 +24,23 @@ class EmailRepetido(Exception):
     """O e-mail já está na lista."""
 
 
+class BancoIndisponivel(Exception):
+    """O banco não existe ou não responde. Nunca leva detalhes do erro."""
+
+
+_tabela_pronta = False
+
+registro = logging.getLogger("uvicorn.error")
+
+
+def falhou(erro):
+    """Anota só o TIPO do erro (a mensagem pode ter endereço do banco) e levanta 503."""
+    global _tabela_pronta
+    _tabela_pronta = False  # confere a tabela de novo no próximo pedido
+    registro.warning("banco indisponivel (%s)", type(erro).__name__)
+    raise BancoIndisponivel() from None
+
+
 class Conexao:
     """Esconde a diferença entre os bancos. O SQL é escrito com '?' nos dois."""
 
@@ -45,14 +63,22 @@ class Conexao:
 def conectar():
     """Abre uma conexão. Quem chamou precisa fechar no fim do pedido."""
     url = os.environ.get("DATABASE_URL")
-    if url:
-        import psycopg  # só é preciso quando há DATABASE_URL
+    if not url and os.environ.get("VERCEL"):
+        # Na Vercel, arquivo é temporário: recusar é melhor que perder inscrição em silêncio.
+        registro.warning("banco indisponivel (sem DATABASE_URL na Vercel)")
+        raise BancoIndisponivel()
+    try:
+        if url:
+            import psycopg  # só é preciso quando há DATABASE_URL
 
-        # prepare_threshold=None: a conexão do Neon é compartilhada.
-        return Conexao(psycopg.connect(url, prepare_threshold=None), True)
-    conn = sqlite3.connect(CAMINHO, timeout=10)
-    conn.execute("PRAGMA foreign_keys = ON")  # o SQLite deixa isso desligado por padrão
-    return Conexao(conn, False)
+            # prepare_threshold=None: a conexão do Neon é compartilhada.
+            # connect_timeout=5: o visitante não espera mais que 5 segundos.
+            return Conexao(psycopg.connect(url, prepare_threshold=None, connect_timeout=5), True)
+        conn = sqlite3.connect(CAMINHO, timeout=10)
+        conn.execute("PRAGMA foreign_keys = ON")  # o SQLite deixa isso desligado por padrão
+        return Conexao(conn, False)
+    except Exception as e:
+        falhou(e)
 
 
 def e_conflito_do_email(erro):
@@ -63,35 +89,49 @@ def e_conflito_do_email(erro):
     return getattr(getattr(erro, "diag", None), "constraint_name", None) == "inscritos_pkey"
 
 
+
 def criar_tabela():
-    """Cria a tabela se ainda não existir (não apaga dados)."""
+    """Cria a tabela se ainda não existir (não apaga dados).
+
+    Se o banco estiver fora do ar, levanta BancoIndisponivel e tenta de novo no próximo pedido.
+    """
+    global _tabela_pronta
+    if _tabela_pronta:
+        return
     conn = conectar()
     try:
         conn.execute(TABELA)
         conn.commit()
+    except Exception as e:
+        falhou(e)
     finally:
         conn.close()
+    _tabela_pronta = True
 
 
 def inserir_inscrito(email):
     """Salva o e-mail. Levanta EmailRepetido só se o conflito for no e-mail."""
+    criar_tabela()
     agora = datetime.now(timezone.utc).isoformat()  # data e hora em UTC
     conn = conectar()
     try:
         conn.execute("INSERT INTO inscritos (email, criado_em) VALUES (?, ?)", (email, agora))
         conn.commit()
     except Exception as e:
-        # Só o conflito do e-mail é "repetido". Outros erros sobem.
+        # Só o conflito do e-mail é "repetido". Qualquer outro erro vira 503.
         if type(e).__name__ in ("IntegrityError", "UniqueViolation") and e_conflito_do_email(e):
             raise EmailRepetido() from None
-        raise
+        falhou(e)
     finally:
         conn.close()
 
 
 def contar_inscritos():
+    criar_tabela()
     conn = conectar()
     try:
         return conn.execute("SELECT COUNT(*) FROM inscritos").fetchone()[0]
+    except Exception as e:
+        falhou(e)
     finally:
         conn.close()
