@@ -88,7 +88,7 @@ npm run dev
 ```
 
 - Landing page: `http://127.0.0.1:5173/`
-- Painel: `http://127.0.0.1:5173/painel.html`
+- Painel: `http://127.0.0.1:5173/painel`
 - Se a API usar outra porta: `API_PORTA=8010 npm run dev`
 - Versão final: `npm run build` cria `frontend/dist`; `npm run preview` abre essa versão na porta 5173.
 
