@@ -276,7 +276,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
 | 16 | API: exclusão de dados | Dev Back | 13 | em teste | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
-| 14 | API: consulta de convites | Dev Back | 16 | a fazer | — |
+| 14 | API: consulta de convites | Dev Back | 16 | fazendo | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | em teste | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
@@ -532,11 +532,13 @@ Vem antes das tarefas 14 e 15, para os e-mails de teste saírem logo do banco p�
 
 Pronto quando:
 
-- [ ] O e-mail some da lista e pode se inscrever de novo.
-- [ ] A resposta é igual para e-mail que não está na lista.
-- [ ] Os amigos convidados continuam na lista, com a origem `indicacao`.
-- [ ] E-mail inválido responde `422`.
+- [x] O e-mail some da lista e pode se inscrever de novo.
+- [x] A resposta é igual para e-mail que não está na lista.
+- [x] Os amigos convidados continuam na lista, com a origem `indicacao`.
+- [x] E-mail inválido responde `422`.
 - [ ] No endereço público, os e-mails de teste `qa-…@exemplo.com` foram apagados por essa rota.
+
+Situação: PR na `main`. Falta só apagar os e-mails de teste no endereço público.
 
 #### 17. Bloco do convite depois da inscrição
 
