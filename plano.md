@@ -275,7 +275,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
-| 16 | API: exclusão de dados | Dev Back | 13 | em teste | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
+| 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
 | 14 | API: consulta de convites | Dev Back | 16 | fazendo | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
@@ -447,7 +447,7 @@ Pronto quando:
 - [x] Uma inscrição de teste continua salva depois de uma nova publicação.
 - [x] Nenhum segredo está no código ou no histórico do GitHub.
 
-Situação: aprovada pelo QA em https://studyflow-one-coral.vercel.app. Ficaram no banco dois e-mails de teste, `qa-b1@exemplo.com` e `qa-b2@exemplo.com`. Eles são apagados na tarefa 16, que cria a exclusão.
+Situação: aprovada pelo QA em https://studyflow-one-coral.vercel.app. Os dois e-mails de teste foram apagados na tarefa 16.
 
 #### 11. API sem CORS
 
@@ -536,9 +536,9 @@ Pronto quando:
 - [x] A resposta é igual para e-mail que não está na lista.
 - [x] Os amigos convidados continuam na lista, com a origem `indicacao`.
 - [x] E-mail inválido responde `422`.
-- [ ] No endereço público, os e-mails de teste `qa-…@exemplo.com` foram apagados por essa rota.
+- [x] No endereço público, os e-mails de teste `qa-…@exemplo.com` foram apagados por essa rota.
 
-Situação: PR na `main`. Falta só apagar os e-mails de teste no endereço público.
+Situação: PR na `main` e publicado. O QA apagou os dois e-mails de teste do endereço público, e o total voltou a 0.
 
 #### 17. Bloco do convite depois da inscrição
 
