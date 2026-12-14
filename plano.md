@@ -278,7 +278,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 16 | API: exclusão de dados | Dev Back | 13 | a fazer | — |
 | 14 | API: consulta de convites | Dev Back | 16 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
-| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | em teste | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
+| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | a fazer | — |
 | 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
@@ -548,10 +548,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] O link tem o código público, e não a chave nem o e-mail.
-- [ ] "Copiar link" copia e mostra "Link copiado!".
-- [ ] Se a cópia falhar, aparece o texto de erro, e o link pode ser selecionado.
-- [ ] E-mail repetido não mostra o bloco.
+- [x] O link tem o código público, e não a chave nem o e-mail.
+- [x] "Copiar link" copia e mostra "Link copiado!".
+- [x] Se a cópia falhar, aparece o texto de erro, e o link pode ser selecionado.
+- [x] E-mail repetido não mostra o bloco.
 
 #### 18. Entrada por link de convite ou de rede
 
