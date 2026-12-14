@@ -1,4 +1,5 @@
 """Banco de dados do StudyFlow: Postgres (Neon) com DATABASE_URL, senão SQLite."""
+import hashlib
 import logging
 import os
 import sqlite3
@@ -109,13 +110,18 @@ def criar_tabela():
     _tabela_pronta = True
 
 
-def inserir_inscrito(email):
-    """Salva o e-mail. Levanta EmailRepetido só se o conflito for no e-mail."""
+def codigo_da_chave(chave):
+    """Código público do convite: 16 primeiros caracteres do SHA-256 da chave."""
+    return hashlib.sha256(chave.encode()).hexdigest()[:16]
+
+
+def inserir_inscrito(email, codigo):
+    """Salva o e-mail e o código (nunca a chave). Levanta EmailRepetido só se o conflito for no e-mail."""
     criar_tabela()
     agora = datetime.now(timezone.utc).isoformat()  # data e hora em UTC
     conn = conectar()
     try:
-        conn.execute("INSERT INTO inscritos (email, criado_em) VALUES (?, ?)", (email, agora))
+        conn.execute("INSERT INTO inscritos (email, criado_em, codigo) VALUES (?, ?, ?)", (email, agora, codigo))
         conn.commit()
     except Exception as e:
         # Só o conflito do e-mail é "repetido". Qualquer outro erro vira 503.

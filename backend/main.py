@@ -1,5 +1,6 @@
 """API da lista de espera do StudyFlow."""
 import re
+import secrets
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -69,11 +70,17 @@ async def criar_inscrito(request: Request):
     if email is None:
         return erro(422, "email_invalido", MSG_INVALIDO)
 
+    # A chave é particular e só aparece nesta resposta. O banco guarda só o código.
+    chave = secrets.token_urlsafe(24)
+    codigo = banco.codigo_da_chave(chave)
     try:
-        await run_in_threadpool(banco.inserir_inscrito, email)
+        await run_in_threadpool(banco.inserir_inscrito, email, codigo)
     except banco.EmailRepetido:
         return erro(409, "email_repetido", MSG_REPETIDO)
-    return JSONResponse(status_code=201, content={"email": email, "mensagem": MSG_SUCESSO})
+    return JSONResponse(
+        status_code=201,
+        content={"email": email, "mensagem": MSG_SUCESSO, "codigo": codigo, "chave": chave},
+    )
 
 
 @app.get("/api/inscritos/total")
