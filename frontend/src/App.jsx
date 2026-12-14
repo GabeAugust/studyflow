@@ -1,14 +1,18 @@
-import Topo from "./componentes/Topo.jsx";
-import Beneficios from "./componentes/Beneficios.jsx";
-import Rodape from "./componentes/Rodape.jsx";
+import { useEffect } from "react";
+import Inicio from "./paginas/Inicio.jsx";
+import Painel from "./paginas/Painel.jsx";
 
-// Landing page: topo com formulário, benefícios e rodapé
+// Escolhe a página pelo endereço, sem biblioteca de rotas.
+// /painel e /painel/ abrem o painel; qualquer outro endereço abre a inicial.
 export default function App() {
-  return (
-    <>
-      <Topo />
-      <Beneficios />
-      <Rodape />
-    </>
-  );
+  const ehPainel = /^\/painel\/?$/.test(window.location.pathname);
+
+  // O título da aba muda conforme a página
+  useEffect(() => {
+    document.title = ehPainel
+      ? "Painel da lista de espera"
+      : "StudyFlow: seus estudos de TI organizados";
+  }, [ehPainel]);
+
+  return ehPainel ? <Painel /> : <Inicio />;
 }

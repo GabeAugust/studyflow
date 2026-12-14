@@ -16,3 +16,15 @@ export async function inscrever(email) {
     return "falha"; // sem conexão
   }
 }
+
+// Busca o total de inscritos. Devolve um número inteiro, ou null se der erro.
+export async function buscarTotal() {
+  try {
+    const resposta = await fetch("/api/inscritos/total");
+    if (!resposta.ok) return null;
+    const dados = await resposta.json();
+    return Number.isInteger(dados.total) ? dados.total : null;
+  } catch {
+    return null; // sem conexão ou resposta que não é JSON
+  }
+}
