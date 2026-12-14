@@ -264,8 +264,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
 | 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
-| 3 | Painel em React | Dev Front | 2 | em teste | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
-| 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
+| 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
+| 4 | Primeira tela com visual novo | Dev Front | 3 | fazendo | — |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
@@ -339,10 +339,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] `/painel` mostra rótulo e número iguais aos da API.
-- [ ] Com total 0, aparece também "Ainda não há inscritos.".
-- [ ] Com a API parada, aparece só o texto de erro, sem número.
-- [ ] O título da aba é o certo em cada página.
+- [x] `/painel` mostra rótulo e número iguais aos da API.
+- [x] Com total 0, aparece também "Ainda não há inscritos.".
+- [x] Com a API parada, aparece só o texto de erro, sem número.
+- [x] O título da aba é o certo em cada página.
 
 #### 4. Primeira tela com visual novo
 
