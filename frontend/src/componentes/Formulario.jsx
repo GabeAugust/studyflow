@@ -1,17 +1,58 @@
-import { useEffect } from "react";
-import { ligarFormulario } from "../envio.js";
+import { useState } from "react";
+import { inscrever } from "../api.js";
 
-// Só o HTML do formulário. A lógica fica em envio.js e é ligada pelo useEffect.
+// Texto de cada resultado (do briefing)
+const MENSAGENS = {
+  sucesso: "Pronto, você está na lista! Vamos avisar por e-mail quando o StudyFlow chegar.",
+  invalido: "Confira o e-mail. O formato certo é voce@exemplo.com.",
+  repetido: "Este e-mail já está na lista. Agora é só esperar!",
+  falha: "Não foi possível fazer sua inscrição. Tente de novo em instantes.",
+};
+
 export default function Formulario() {
-  useEffect(() => ligarFormulario(), []);
+  const [email, setEmail] = useState(""); // o que a pessoa digitou
+  const [resultado, setResultado] = useState(null); // null ou uma chave de MENSAGENS
+  const [enviando, setEnviando] = useState(false);
+
+  async function aoEnviar(evento) {
+    evento.preventDefault(); // não recarrega a página
+    const limpo = email.trim();
+
+    // Campo vazio: erro sem chamar a API
+    if (limpo === "") {
+      setResultado("invalido");
+      return;
+    }
+
+    setEnviando(true);
+    const r = await inscrever(limpo);
+    setResultado(r);
+    if (r === "sucesso") setEmail(""); // limpa o campo só no sucesso
+    setEnviando(false); // volta ao normal em todos os casos
+  }
 
   return (
-    <form id="form" className="form" noValidate>
+    <form className="form" onSubmit={aoEnviar} noValidate>
       <label htmlFor="email">Seu e-mail</label>
-      <input id="email" name="email" type="email" autoComplete="email" placeholder="voce@exemplo.com" />
-      <button id="botao" type="submit">Quero entrar na lista</button>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder="voce@exemplo.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <button type="submit" disabled={enviando}>
+        {enviando ? "Enviando..." : "Quero entrar na lista"}
+      </button>
       <p className="aviso">Usaremos seu e-mail só para avisar sobre o lançamento.</p>
-      <p id="mensagem" className="mensagem" aria-live="polite"></p>
+      <p
+        className={"mensagem " + (resultado === "sucesso" ? "sucesso" : "erro")}
+        aria-live="polite"
+      >
+        {resultado ? MENSAGENS[resultado] : ""}
+      </p>
     </form>
   );
 }
