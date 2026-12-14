@@ -79,14 +79,18 @@ python3 -m venv .venv
 .venv/bin/uvicorn main:app --port 8000
 ```
 
-Páginas:
+Páginas (precisa do Node.js):
 
 ```bash
-python3 -m http.server 5500 --bind 127.0.0.1 --directory frontend
+cd frontend
+npm ci
+npm run dev
 ```
 
-- Landing page: `http://127.0.0.1:5500/index.html`
-- Painel: `http://127.0.0.1:5500/painel.html`
+- Landing page: `http://127.0.0.1:5173/`
+- Painel: `http://127.0.0.1:5173/painel.html`
+- Se a API usar outra porta: `API_PORTA=8010 npm run dev`
+- Versão final: `npm run build` cria `frontend/dist`; `npm run preview` abre essa versão na porta 5173.
 
 ## Sobre o lab
 
