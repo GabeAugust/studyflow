@@ -362,7 +362,7 @@ Pronto quando:
 #### 5. Benefícios em cartões com ícones
 
 - **Quem:** Dev Front
-- **O que fazer:** Mostrar os 3 benefícios em cartões, cada um com um ícone SVG do mesmo estilo.
+- **O que fazer:** Mostrar os 3 benefícios em cartões, cada um com um ícone SVG do mesmo estilo. No computador, benefícios e rodapé ficam alinhados com o topo.
 - **Arquivos:** `frontend/src/componentes/` e `frontend/src/estilo.css`
 - **Branch:** `feat/visual-beneficios`
 - **Depende de:** tarefa 4
