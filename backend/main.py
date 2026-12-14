@@ -16,12 +16,17 @@ EMAIL_REGEX = r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}"
 MSG_INVALIDO = "Confira o e-mail. O formato certo é voce@exemplo.com."
 MSG_REPETIDO = "Este e-mail já está na lista. Agora é só esperar!"
 MSG_SUCESSO = "Pronto, você está na lista! Vamos avisar por e-mail quando o StudyFlow chegar."
+MSG_INDISPONIVEL = "Não foi possível fazer sua inscrição. Tente de novo em instantes."
 
 
 @asynccontextmanager
 async def lifespan(app):
-    # Ao iniciar, cria a tabela se ainda não existir.
-    await run_in_threadpool(banco.criar_tabela)
+    # Ao iniciar, cria a tabela. Se o banco estiver fora do ar, a API sobe mesmo
+    # assim e tenta de novo no próximo pedido.
+    try:
+        await run_in_threadpool(banco.criar_tabela)
+    except banco.BancoIndisponivel:
+        pass
     yield
 
 
@@ -45,6 +50,12 @@ def erro(status, codigo, mensagem):
 @app.exception_handler(RequestValidationError)
 async def validacao(request: Request, exc: RequestValidationError):
     return erro(422, "email_invalido", MSG_INVALIDO)
+
+
+# Banco fora do ar: 503 sem nenhum detalhe do erro.
+@app.exception_handler(banco.BancoIndisponivel)
+async def indisponivel(request: Request, exc: banco.BancoIndisponivel):
+    return erro(503, "indisponivel", MSG_INDISPONIVEL)
 
 
 def normalizar(email):
