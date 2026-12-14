@@ -266,13 +266,13 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
 | 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | pronta | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
-| 5 | Benefícios em cartões com ícones | Dev Front | 4 | fazendo | — |
+| 5 | Benefícios em cartões com ícones | Dev Front | 4 | em teste | [#11](https://github.com/GabeAugust/studyflow/pull/11) |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | em teste | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
-| 11 | API sem CORS | Dev Back | 10 | a fazer | — |
+| 11 | API sem CORS | Dev Back | 10 | fazendo | — |
 | 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
 | 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
 | 14 | API: consulta de convites | Dev Back | 13 | a fazer | — |
@@ -442,10 +442,12 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] A prévia da Vercel no PR termina sem erro.
+- [x] A prévia da Vercel no PR termina sem erro.
 - [ ] Depois do merge, `/`, `/painel` e `/api/inscritos/total` abrem no endereço público.
 - [ ] Uma inscrição de teste continua salva depois de uma nova publicação.
-- [ ] Nenhum segredo está no código ou no histórico do GitHub.
+- [x] Nenhum segredo está no código ou no histórico do GitHub.
+
+Situação: o código está na `main` e as páginas abrem em https://studyflow-one-coral.vercel.app. A API responde `503` até o banco Neon ser ligado ao projeto. Só então os itens abertos podem ser testados, e a tarefa fica pronta.
 
 #### 11. API sem CORS
 
