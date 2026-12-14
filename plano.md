@@ -275,7 +275,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
-| 16 | API: exclusão de dados | Dev Back | 13 | fazendo | — |
+| 16 | API: exclusão de dados | Dev Back | 13 | em teste | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
 | 14 | API: consulta de convites | Dev Back | 16 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
