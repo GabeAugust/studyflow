@@ -273,12 +273,12 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | em teste | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
-| 12 | API: código e chave do convite | Dev Back | 10 | em teste | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
-| 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
+| 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
+| 13 | API: origem da inscrição | Dev Back | 12 | fazendo | — |
 | 14 | API: consulta de convites | Dev Back | 13 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
 | 16 | API: exclusão de dados | Dev Back | 15 | a fazer | — |
-| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | a fazer | — |
+| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | fazendo | — |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | a fazer | — |
 | 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
@@ -474,9 +474,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] O `201` traz `codigo` e `chave`, e cada pessoa recebe valores diferentes.
-- [ ] O `409` não traz nenhum dos dois.
-- [ ] A chave não está no banco.
+- [x] O `201` traz `codigo` e `chave`, e cada pessoa recebe valores diferentes.
+- [x] O `409` não traz nenhum dos dois.
+- [x] A chave não está no banco.
 
 #### 13. API: origem da inscrição
 
