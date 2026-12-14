@@ -264,7 +264,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
 | 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
-| 3 | Painel em React | Dev Front | 2 | fazendo | — |
+| 3 | Painel em React | Dev Front | 2 | em teste | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
