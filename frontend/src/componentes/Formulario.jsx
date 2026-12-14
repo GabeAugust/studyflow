@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { inscrever } from "../api.js";
+import Convite from "./Convite.jsx";
 
 // Texto de cada resultado (do briefing)
 const MENSAGENS = {
@@ -12,6 +13,7 @@ const MENSAGENS = {
 export default function Formulario() {
   const [email, setEmail] = useState(""); // o que a pessoa digitou
   const [resultado, setResultado] = useState(null); // null ou uma chave de MENSAGENS
+  const [codigo, setCodigo] = useState(null); // código público do convite (só após o sucesso)
   const [enviando, setEnviando] = useState(false);
 
   async function aoEnviar(evento) {
@@ -25,9 +27,11 @@ export default function Formulario() {
     }
 
     setEnviando(true);
+    setCodigo(null); // some o bloco antigo, para não ficar com a mensagem errada
     const r = await inscrever(limpo);
-    setResultado(r);
-    if (r === "sucesso") setEmail(""); // limpa o campo só no sucesso
+    setResultado(r.resultado);
+    if (r.resultado === "sucesso") setCodigo(r.codigo);
+    if (r.resultado === "sucesso") setEmail(""); // limpa o campo só no sucesso
     setEnviando(false); // volta ao normal em todos os casos
   }
 
@@ -53,6 +57,7 @@ export default function Formulario() {
       >
         {resultado ? MENSAGENS[resultado] : ""}
       </p>
+      {resultado === "sucesso" && codigo && <Convite codigo={codigo} />}
     </form>
   );
 }

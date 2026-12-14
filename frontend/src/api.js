@@ -1,6 +1,8 @@
 // Chamadas à API. Endereço relativo: o Vite (ou o site publicado) repassa /api.
 
-// Envia o e-mail. Devolve "sucesso", "invalido", "repetido" ou "falha".
+// Envia o e-mail. Devolve { resultado, codigo }.
+// resultado: "sucesso", "invalido", "repetido" ou "falha".
+// codigo: o código público do convite (só no sucesso). A chave particular não é guardada.
 export async function inscrever(email) {
   try {
     const resposta = await fetch("/api/inscritos", {
@@ -8,12 +10,15 @@ export async function inscrever(email) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email }),
     });
-    if (resposta.status === 201) return "sucesso";
-    if (resposta.status === 422) return "invalido";
-    if (resposta.status === 409) return "repetido";
-    return "falha";
+    if (resposta.status === 201) {
+      const dados = await resposta.json().catch(() => ({}));
+      return { resultado: "sucesso", codigo: typeof dados.codigo === "string" ? dados.codigo : null };
+    }
+    if (resposta.status === 422) return { resultado: "invalido", codigo: null };
+    if (resposta.status === 409) return { resultado: "repetido", codigo: null };
+    return { resultado: "falha", codigo: null };
   } catch {
-    return "falha"; // sem conexão
+    return { resultado: "falha", codigo: null }; // sem conexão
   }
 }
 
