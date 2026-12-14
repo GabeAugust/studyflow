@@ -208,6 +208,8 @@ Texto da página (texto exato):
 >
 > Os dados ficam em serviços de hospedagem e de banco de dados contratados para manter o site no ar. Só a equipe do projeto tem acesso à lista.
 >
+> A hospedagem também pode registrar dados técnicos de acesso, como o endereço IP, para manter o site seguro e funcionando. Não usamos cookies para medir visitas.
+>
 > **Como pedir a exclusão**
 >
 > Digite abaixo o e-mail que você usou na inscrição. Apagamos seus dados da lista na hora.

@@ -30,26 +30,31 @@ Palavras do Gabriel, dono do projeto, enviadas pelo Marketing:
 | Publicação | Vercel ligada ao GitHub. Cada merge na `main` publica | Pedido do briefing |
 | Prévia dos PRs | Sem banco | A prévia nunca toca nos dados reais |
 
-## 3. PRs, em ordem
+## 3. Como trabalhamos
 
-| # | Branch | Quem | Conteúdo | Merge depois de |
-| --- | --- | --- | --- | --- |
-| A1 | `feat/react` | Dev Front | Landing page e painel em React | — |
-| B1 | `feat/publicacao` | Dev Back | Banco externo, `api/index.py`, `vercel.json` | A1 |
-| C1 | `feat/crescimento-api` | Dev Back | Indicação, resposta, origem e exclusão na API | B1 testado no ar |
-| C2 | `feat/crescimento` | Dev Front | Indicação, pergunta, origem e privacidade nas telas | C1 |
-| C3 | `feat/compartilhamento` | Dev Front | Ícone, título, descrição e imagem | B1 testado no ar |
-| C4 | `feat/painel-api` | Dev Back | Senha e números do painel na API; remove a rota aberta do total | C2 |
-| C5 | `feat/painel-senha` | Dev Front | Tela de senha e blocos do painel | C4, logo em seguida |
+Regra do Gabriel para a versão 2: tarefas menores.
 
-A1 e B1 são feitos ao mesmo tempo. O merge é que segue a ordem.
+- Cada tarefa entrega uma coisa só e vira um PR só.
+- Back-end e front-end ficam em tarefas separadas. O contrato da API, nas seções 5 e 7, vem antes das duas.
+- Cada Dev recebe uma tarefa por vez. A próxima só sai depois do merge da anterior.
+- Os dois Devs trabalham ao mesmo tempo quando uma tarefa não depende da outra.
+- A `main` continua funcionando depois de cada merge.
+- A cada merge, o CTO atualiza o estado na seção 10.
 
-Cada branch nasce da `main` atualizada, na pasta que cada Dev já tem:
+Passos de cada tarefa:
 
-```bash
-git fetch origin
-git switch --no-track -c <branch> origin/main
-```
+1. O Dev cria a branch a partir de `origin/main`, na pasta que já tem:
+
+   ```bash
+   git fetch origin
+   git switch --no-track -c <branch> origin/main
+   ```
+
+2. O Dev abre o PR e envia o link ao QA.
+3. O QA testa os itens de "Pronto quando" e comenta no PR. Aprovado, avisa o CTO.
+4. O CTO revisa, faz o merge e atualiza o estado. Depois da tarefa 10, a Vercel publica cada merge.
+
+Dúvida técnica: CTO. Dúvida de texto ou produto: Marketing. Ninguém muda o contrato sem o CTO. Ninguém divulga o endereço público antes do fim da etapa C, porque a página de privacidade só entra nela.
 
 ## 4. Pastas
 
@@ -79,7 +84,7 @@ studyflow/
 
 Não vão para o GitHub: `node_modules`, `dist`, `.venv`, `.vercel`, `*.db` e `.env`. Não crie pasta com o nome `lib`: o `.gitignore` a ignora.
 
-## 5. Etapa A: React (PR A1)
+## 5. Etapa A: regras do React
 
 O comportamento é o da versão 1. A API não muda.
 
@@ -93,7 +98,7 @@ O comportamento é o da versão 1. A API não muda.
 **Regras**
 
 - O front-end chama endereços relativos, como `/api/inscritos`. Em desenvolvimento, o `vite.config.js` repassa `/api` para `http://127.0.0.1:8000`, no `server` e também no `preview`. Nenhum endereço de API fica no código das telas.
-- Páginas: `/` e `/painel`. O `painel.html` deixa de existir. Endereço desconhecido mostra a página inicial.
+- Páginas: `/` e `/painel`. O `painel.html` sai na tarefa 3. Endereço desconhecido mostra a página inicial.
 - Dependências: só `react`, `react-dom`, `vite` e `@vitejs/plugin-react`. Ícones em SVG dentro do projeto. Sem fontes ou arquivos de outros sites.
 - Campo vazio mostra o erro sem chamar a API. `201` sucesso, `422` inválido, `409` repetido, qualquer outro ou sem conexão = falha no envio.
 - Durante o envio, o botão fica desativado com "Enviando..." e volta ao normal em todos os casos.
@@ -103,17 +108,7 @@ O comportamento é o da versão 1. A API não muda.
 - Contraste legível: texto comum com pelo menos 4,5:1. Foco do teclado visível.
 - Com `prefers-reduced-motion`, não há animação.
 
-**Pronto quando:**
-
-- [ ] `npm ci` e `npm run build` passam numa cópia limpa.
-- [ ] Os textos são iguais às seções 1, 3 e 4 do briefing, letra por letra.
-- [ ] Todos os casos do formulário e do painel passam no navegador, sem recarregar a página.
-- [ ] O formulário aparece na primeira tela em 360 x 740 e em 1280 x 800, sem rolagem horizontal.
-- [ ] O console não mostra erro de JavaScript.
-- [ ] `node_modules` e `dist` não estão no PR.
-- [ ] A seção "Como rodar" do `README.md` da raiz tem os comandos novos.
-
-## 6. Etapa B: publicação (PR B1)
+## 6. Etapa B: regras da publicação
 
 ### 6.1 Banco
 
@@ -161,21 +156,13 @@ A etapa B usa só `email` e `criado_em`. As rotas e respostas continuam iguais �
 
 Nenhum agente pede, lê ou escreve esses valores.
 
-**Pronto quando:**
-
-- [ ] Todos os testes da versão 1 passam com SQLite e com um Postgres local de teste.
-- [ ] Dois pedidos ao mesmo tempo com o mesmo e-mail resultam em um `201` e um `409`.
-- [ ] Sem `DATABASE_URL` e com `VERCEL=1`, a API responde `503`.
-- [ ] A prévia da Vercel no PR termina sem erro.
-- [ ] Busca no PR e no histórico da branch não encontra nenhum segredo.
-
-### 6.3 Teste no endereço público (QA, depois do merge)
+### 6.3 Teste no endereço público (QA, depois da tarefa 10)
 
 1. Landing page, formulário e painel funcionam no endereço público, no celular e no computador.
 2. Inscrever `qa-b1@exemplo.com`, fazer uma nova publicação e confirmar que ele continua na lista: um novo envio responde "já está na lista".
 3. Anotar os e-mails de teste. Eles são apagados na etapa C, pelo formulário de exclusão.
 
-## 7. Etapa C: API (PRs C1 e C4)
+## 7. Etapa C: contrato da API
 
 Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do briefing>"}`.
 
@@ -185,7 +172,7 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 - O **código** público são os 16 primeiros caracteres do SHA-256 da chave, em hexadecimal. Só ele fica no banco.
 - O código vai no link que a pessoa envia. A chave abre a página "Seus convites". Quem recebe o convite não consegue descobrir a chave nem ver os números.
 
-### 7.2 Rotas do PR C1
+### 7.2 Rotas de crescimento
 
 | Rota | Entrada | Respostas |
 | --- | --- | --- |
@@ -199,7 +186,7 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 - A chave e o e-mail vão sempre no corpo do pedido, nunca no endereço, para não aparecerem em registros de acesso.
 - Excluir uma pessoa mantém os amigos que ela convidou, com a origem `indicacao`.
 
-### 7.3 Painel com senha (PR C4)
+### 7.3 Painel com senha
 
 | Rota | Entrada | Respostas |
 | --- | --- | --- |
@@ -217,7 +204,7 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 }
 ```
 
-- `GET /api/inscritos/total` deixa de existir.
+- `GET /api/inscritos/total` deixa de existir na tarefa 33, depois que a tela nova já não a usa.
 - A senha vem de `PAINEL_SENHA` e é comparada com `hmac.compare_digest`. Sem a variável, as rotas do painel respondem `503`: nunca há senha padrão.
 - A sessão é um valor sorteado. O banco guarda só o SHA-256 dele e o vencimento, de 8 horas. Sair apaga a sessão no banco.
 - Cookie com `HttpOnly`, `SameSite=Strict`, `Path=/api/painel` e `Secure` na Vercel. Ele dura mais que a sessão, para a API saber dizer "acesso terminou".
@@ -225,7 +212,7 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 - `por_dia` usa o dia no horário de Brasília (UTC-3), do mais novo para o mais antigo.
 - As respostas do painel levam `Cache-Control: no-store`.
 
-## 8. Etapa C: telas (PRs C2, C3 e C5)
+## 8. Etapa C: regras das telas
 
 | Página | Endereço |
 | --- | --- |
@@ -237,19 +224,19 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 | Painel | `/painel` |
 | Privacidade | `/privacidade` |
 
-**C2, crescimento**
+**Crescimento**
 
 - A chave fica depois do `#`, parte do endereço que o navegador não envia ao servidor.
 - Depois da inscrição: mensagem de sucesso, pergunta opcional e bloco do convite, com o link "Ver meus convites".
 - Nada é guardado no navegador: sem cookies e sem `localStorage`. Os links entre a página inicial e a de privacidade levam junto `origem` e `convite`, para a origem não se perder.
 - A página de privacidade pede confirmação antes de apagar.
 
-**C3, compartilhamento**
+**Compartilhamento**
 
 - Marcas Open Graph e Twitter no `index.html`, com o endereço público completo da imagem.
 - Imagem PNG de 1200 x 630 e ícone do site em SVG e PNG.
 
-**C5, painel**
+**Painel**
 
 - `sem_acesso` mostra só o formulário da senha. `acesso_terminou` mostra o formulário e o aviso.
 - `/painel` e `/convites` levam `noindex`, para não aparecerem em buscas.
@@ -267,13 +254,520 @@ O `vite.config.js` lê a porta da API da variável `API_PORTA` (padrão `8000`),
 
 E-mails de teste são sempre `@exemplo.com`. No endereço público, cada um apaga só os registros que criou.
 
-## 10. Fluxo
+## 10. Tarefas
 
-1. O Dev abre o PR e envia o link ao QA.
-2. O QA testa e comenta no PR. Aprovado, avisa o CTO.
-3. O CTO revisa e faz o merge. A Vercel publica.
-4. O QA confere o endereço público.
+Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 
-Ninguém divulga o endereço antes do fim da etapa C: a página de privacidade só entra nela.
+### Estado
 
-Dúvida técnica: CTO. Dúvida de texto ou produto: Marketing. Ninguém muda o contrato sem o CTO.
+| # | Tarefa | Quem | Depende de | Estado | PR |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Projeto React com a landing page igual à atual | Dev Front | — | fazendo | — |
+| 2 | Formulário em React | Dev Front | 1 | a fazer | — |
+| 3 | Painel em React | Dev Front | 2 | a fazer | — |
+| 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
+| 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
+| 6 | Animações leves | Dev Front | 5 | a fazer | — |
+| 7 | Banco em arquivo próprio | Dev Back | — | fazendo | — |
+| 8 | API ligada ao Neon | Dev Back | 7 | a fazer | — |
+| 9 | Resposta clara quando o banco falha | Dev Back | 8 | a fazer | — |
+| 10 | Publicação na Vercel | Dev Back | 3, 9 | a fazer | — |
+| 11 | API sem CORS | Dev Back | 10 | a fazer | — |
+| 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
+| 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
+| 14 | API: consulta de convites | Dev Back | 13 | a fazer | — |
+| 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
+| 16 | API: exclusão de dados | Dev Back | 15 | a fazer | — |
+| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | a fazer | — |
+| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | a fazer | — |
+| 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
+| 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
+| 21 | Página de privacidade | Dev Front | 20 | a fazer | — |
+| 22 | Formulário de exclusão | Dev Front | 16, 21 | a fazer | — |
+| 23 | Ícone do site | Dev Front | 22 | a fazer | — |
+| 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
+| 25 | API: entrada no painel com senha | Dev Back | 16 | a fazer | — |
+| 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
+| 27 | API: números do painel | Dev Back | 26 | a fazer | — |
+| 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
+| 29 | Painel: inscritos por dia | Dev Front | 28 | a fazer | — |
+| 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
+| 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
+| 32 | Painel: o que estudam | Dev Front | 31 | a fazer | — |
+| 33 | Fechar a rota aberta do total | Dev Back | 28 | a fazer | — |
+
+### Etapa A: React
+
+#### 1. Projeto React com a landing page igual à atual
+
+- **Quem:** Dev Front
+- **O que fazer:** Criar o projeto com Vite em `frontend/` e montar a landing page em componentes simples, com os mesmos textos e o mesmo visual. O formulário continua com a lógica atual, ligada por um `useEffect`. O painel antigo vai sem mudanças para `frontend/public/`, com `API_URL` vazia no `config.js`. O `vite.config.js` repassa `/api` para a API local.
+- **Arquivos:** `frontend/` e a seção "Como rodar" do `README.md`
+- **Branch:** `feat/react-landing`
+- **Depende de:** nenhuma
+
+Pronto quando:
+
+- [ ] `npm ci` e `npm run build` passam numa cópia limpa.
+- [ ] A landing page tem os mesmos textos e a mesma aparência da versão 1.
+- [ ] O formulário mostra sucesso, inválido, repetido e falha.
+- [ ] `/painel.html` mostra o total da API.
+- [ ] `node_modules` e `dist` não estão no PR.
+
+#### 2. Formulário em React
+
+- **Quem:** Dev Front
+- **O que fazer:** Trocar a lógica antiga do formulário por um componente com estado. As chamadas `fetch` ficam em `src/api.js`.
+- **Arquivos:** `frontend/src/componentes/Formulario.jsx`, `frontend/src/api.js`; sai o `index.js` antigo
+- **Branch:** `feat/react-formulario`
+- **Depende de:** tarefa 1
+
+Pronto quando:
+
+- [ ] Campo vazio mostra o erro sem chamar a API.
+- [ ] `201`, `422`, `409` e API parada mostram cada um o seu texto, sem recarregar a página.
+- [ ] O botão mostra "Enviando...", fica desativado e volta ao normal em todos os casos.
+- [ ] O campo é limpo só no sucesso.
+
+#### 3. Painel em React
+
+- **Quem:** Dev Front
+- **O que fazer:** Criar a página `/painel` em React e remover o painel antigo de `public/`.
+- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/`, `frontend/public/` e o endereço do painel no `README.md`
+- **Branch:** `feat/react-painel`
+- **Depende de:** tarefa 2
+
+Pronto quando:
+
+- [ ] `/painel` mostra rótulo e número iguais aos da API.
+- [ ] Com total 0, aparece também "Ainda não há inscritos.".
+- [ ] Com a API parada, aparece só o texto de erro, sem número.
+- [ ] O título da aba é o certo em cada página.
+
+#### 4. Primeira tela com visual novo
+
+- **Quem:** Dev Front
+- **O que fazer:** Modernizar o topo da landing page: título grande, mais espaço e formulário em destaque.
+- **Arquivos:** `frontend/src/estilo.css` e o componente do topo
+- **Branch:** `feat/visual-primeira-tela`
+- **Depende de:** tarefa 3
+
+Pronto quando:
+
+- [ ] O formulário aparece inteiro sem rolar em 360 x 740 e em 1280 x 800.
+- [ ] Não há rolagem horizontal nesses tamanhos.
+- [ ] Só há cores do briefing, também no exemplo dentro do campo.
+- [ ] Os textos não mudaram, e o contraste é de pelo menos 4,5:1.
+
+#### 5. Benefícios em cartões com ícones
+
+- **Quem:** Dev Front
+- **O que fazer:** Mostrar os 3 benefícios em cartões, cada um com um ícone SVG do mesmo estilo.
+- **Arquivos:** `frontend/src/componentes/` e `frontend/src/estilo.css`
+- **Branch:** `feat/visual-beneficios`
+- **Depende de:** tarefa 4
+
+Pronto quando:
+
+- [ ] Os 3 cartões têm ícone, título e frase do briefing.
+- [ ] Os ícones estão no projeto, sem arquivo de outro site.
+- [ ] Os cartões ficam em coluna no celular e lado a lado no computador.
+
+#### 6. Animações leves
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar animações curtas de entrada e de toque, só com CSS.
+- **Arquivos:** `frontend/src/estilo.css`
+- **Branch:** `feat/animacoes`
+- **Depende de:** tarefa 5
+
+Pronto quando:
+
+- [ ] As animações duram no máximo meio segundo e não atrasam o uso do formulário.
+- [ ] Com `prefers-reduced-motion`, não há animação.
+- [ ] Todo o conteúdo aparece depois da animação, no celular e no computador.
+
+### Etapa B: Publicação
+
+#### 7. Banco em arquivo próprio
+
+- **Quem:** Dev Back
+- **O que fazer:** Levar o código do banco para `banco.py` e criar a tabela completa da seção 6.1, ainda em SQLite. Trocar `on_event` por `lifespan`. As rotas não mudam.
+- **Arquivos:** `backend/banco.py`, `backend/main.py`, `backend/README.md`
+- **Branch:** `feat/banco-arquivo`
+- **Depende de:** nenhuma
+
+Pronto quando:
+
+- [ ] As duas rotas respondem como na seção 5.
+- [ ] Dois envios ao mesmo tempo do mesmo e-mail dão um `201` e um `409`.
+- [ ] O total continua igual depois de reiniciar a API.
+- [ ] O README avisa que é preciso apagar o banco local da versão 1.
+
+#### 8. API ligada ao Neon
+
+- **Quem:** Dev Back
+- **O que fazer:** Com `DATABASE_URL`, usar Postgres no lugar do SQLite.
+- **Arquivos:** `backend/banco.py`, `backend/requirements.txt`, `backend/README.md`
+- **Branch:** `feat/banco-neon`
+- **Depende de:** tarefa 7
+
+Pronto quando:
+
+- [ ] Com `DATABASE_URL` de um Postgres local de teste, as rotas respondem como na seção 5.
+- [ ] Sem `DATABASE_URL`, a API continua em SQLite.
+- [ ] Nenhum endereço de banco aparece no código, no PR ou nos registros da API.
+
+#### 9. Resposta clara quando o banco falha
+
+- **Quem:** Dev Back
+- **O que fazer:** Responder `503` no formato da seção 6.1 quando o banco não existir ou não responder.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/banco-falha`
+- **Depende de:** tarefa 8
+
+Pronto quando:
+
+- [ ] Com `VERCEL=1` e sem `DATABASE_URL`, as duas rotas respondem `503` e nenhum arquivo de banco é criado.
+- [ ] Com `DATABASE_URL` de um banco desligado, a resposta é `503`, sem detalhe do erro.
+- [ ] Quando o banco volta, a API funciona sem reiniciar.
+
+#### 10. Publicação na Vercel
+
+- **Quem:** Dev Back
+- **O que fazer:** Adicionar a configuração da seção 6.2, para site e API saírem no mesmo endereço. Depende também do projeto e do banco criados pelo Gabriel na Vercel.
+- **Arquivos:** `api/index.py`, `vercel.json`, `.python-version`, `requirements.txt` da raiz
+- **Branch:** `feat/publicacao-vercel`
+- **Depende de:** tarefas 3 e 9
+
+Pronto quando:
+
+- [ ] A prévia da Vercel no PR termina sem erro.
+- [ ] Depois do merge, `/`, `/painel` e `/api/inscritos/total` abrem no endereço público.
+- [ ] Uma inscrição de teste continua salva depois de uma nova publicação.
+- [ ] Nenhum segredo está no código ou no histórico do GitHub.
+
+#### 11. API sem CORS
+
+- **Quem:** Dev Back
+- **O que fazer:** Remover a permissão para outros sites chamarem a API.
+- **Arquivos:** `backend/main.py`
+- **Branch:** `feat/sem-cors`
+- **Depende de:** tarefa 10
+
+Pronto quando:
+
+- [ ] O site público e o projeto local continuam funcionando.
+- [ ] A API não responde mais com o cabeçalho `Access-Control-Allow-Origin`.
+
+### Etapa C: Crescimento
+
+#### 12. API: código e chave do convite
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar código e chave na inscrição, como na seção 7.1.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-convite-codigo`
+- **Depende de:** tarefa 10
+
+Pronto quando:
+
+- [ ] O `201` traz `codigo` e `chave`, e cada pessoa recebe valores diferentes.
+- [ ] O `409` não traz nenhum dos dois.
+- [ ] A chave não está no banco.
+
+#### 13. API: origem da inscrição
+
+- **Quem:** Dev Back
+- **O que fazer:** Aceitar `origem` e `convite` em `POST /api/inscritos` e gravar a origem, na ordem da seção 7.2.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-origem`
+- **Depende de:** tarefa 12
+
+Pronto quando:
+
+- [ ] `linkedin` e `instagram` são gravados como enviados.
+- [ ] Convite existente grava `indicacao`, mesmo junto com `linkedin`.
+- [ ] Valor desconhecido ou convite inexistente grava `direto`, e a inscrição é feita.
+
+#### 14. API: consulta de convites
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar `POST /api/convites`.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-convites`
+- **Depende de:** tarefa 13
+
+Pronto quando:
+
+- [ ] Com a chave certa, responde o código e o total de inscritos por ele.
+- [ ] O total sobe 1 a cada inscrição concluída pelo convite.
+- [ ] Chave errada, ou o código público no lugar dela, responde `404`.
+
+#### 15. API: resposta da pergunta
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar `POST /api/resposta`.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-resposta`
+- **Depende de:** tarefa 14
+
+Pronto quando:
+
+- [ ] As 4 opções são salvas.
+- [ ] Um segundo envio troca a resposta, sem criar outra.
+- [ ] Opção desconhecida responde `422`, e chave errada responde `404`.
+
+#### 16. API: exclusão de dados
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar `POST /api/exclusao`.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-exclusao`
+- **Depende de:** tarefa 15
+
+Pronto quando:
+
+- [ ] O e-mail some da lista e pode se inscrever de novo.
+- [ ] A resposta é igual para e-mail que não está na lista.
+- [ ] Os amigos convidados continuam na lista, com a origem `indicacao`.
+- [ ] E-mail inválido responde `422`.
+
+#### 17. Bloco do convite depois da inscrição
+
+- **Quem:** Dev Front
+- **O que fazer:** Mostrar o link próprio, com o botão de copiar, depois da mensagem de sucesso.
+- **Arquivos:** `frontend/src/componentes/`, `frontend/src/api.js`
+- **Branch:** `feat/convite-bloco`
+- **Depende de:** tarefas 6 e 12
+
+Pronto quando:
+
+- [ ] O link tem o código público, e não a chave nem o e-mail.
+- [ ] "Copiar link" copia e mostra "Link copiado!".
+- [ ] Se a cópia falhar, aparece o texto de erro, e o link pode ser selecionado.
+- [ ] E-mail repetido não mostra o bloco.
+
+#### 18. Entrada por link de convite ou de rede
+
+- **Quem:** Dev Front
+- **O que fazer:** Ler `convite` e `origem` do endereço, enviar na inscrição e mostrar o aviso a quem chega por um convite.
+- **Arquivos:** `frontend/src/paginas/Inicio.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/entrada-por-link`
+- **Depende de:** tarefas 13 e 17
+
+Pronto quando:
+
+- [ ] A inscrição por `/?origem=linkedin` e por `/?origem=instagram` grava a origem certa.
+- [ ] A inscrição por `/?convite=<codigo>` grava `indicacao` e mostra o aviso do briefing.
+- [ ] Sem esses dados no endereço, a origem é `direto` e não há aviso.
+
+#### 19. Página "Seus convites"
+
+- **Quem:** Dev Front
+- **O que fazer:** Criar `/convites`, com o link e a contagem, e o link "Ver meus convites" no bloco do convite.
+- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/Convites.jsx`
+- **Branch:** `feat/pagina-convites`
+- **Depende de:** tarefas 14 e 18
+
+Pronto quando:
+
+- [ ] Os textos para 0, 1 e 2 convites estão iguais ao briefing.
+- [ ] Chave errada ou ausente mostra "Não encontramos este convite. Confira o link.".
+- [ ] Com a API parada, aparece o texto de erro ao carregar.
+- [ ] A chave fica só depois do `#`, e a página tem `noindex`.
+
+#### 20. Pergunta opcional
+
+- **Quem:** Dev Front
+- **O que fazer:** Mostrar "O que você estuda?" depois da inscrição salva.
+- **Arquivos:** `frontend/src/componentes/Pergunta.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/pergunta`
+- **Depende de:** tarefas 15 e 19
+
+Pronto quando:
+
+- [ ] Responder salva uma opção e mostra o agradecimento.
+- [ ] "Pular" esconde a pergunta, e a inscrição continua salva.
+- [ ] Com a API parada, aparece o texto de erro, e dá para tentar de novo.
+
+#### 21. Página de privacidade
+
+- **Quem:** Dev Front
+- **O que fazer:** Criar `/privacidade` e os links "Privacidade" no rodapé e perto do formulário. A parte "Como pedir a exclusão" entra na tarefa 22, junto com o formulário.
+- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/Privacidade.jsx`, rodapé e formulário
+- **Branch:** `feat/privacidade`
+- **Depende de:** tarefa 20
+
+Pronto quando:
+
+- [ ] O texto está igual ao briefing, menos a parte da exclusão.
+- [ ] Os dois links abrem a página, e "Voltar ao início" volta.
+- [ ] Ir e voltar mantém `origem` e `convite` no endereço.
+
+#### 22. Formulário de exclusão
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar "Como pedir a exclusão" à página de privacidade, com o formulário e a confirmação.
+- **Arquivos:** `frontend/src/paginas/Privacidade.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/exclusao`
+- **Depende de:** tarefas 16 e 21
+
+Pronto quando:
+
+- [ ] "Sim, apagar" remove o e-mail da lista, e o resultado aparece.
+- [ ] "Cancelar" não apaga nada.
+- [ ] O resultado é igual para e-mail que não está na lista.
+- [ ] E-mail inválido e API parada mostram cada um o seu erro.
+
+#### 23. Ícone do site
+
+- **Quem:** Dev Front
+- **O que fazer:** Criar o ícone em índigo e branco.
+- **Arquivos:** `frontend/public/`, `frontend/index.html`
+- **Branch:** `feat/icone`
+- **Depende de:** tarefa 22
+
+Pronto quando:
+
+- [ ] O ícone aparece na aba de todas as páginas.
+- [ ] O símbolo é legível em 16 x 16.
+
+#### 24. Prévia do link nas redes
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar título, descrição e imagem para quando o link for postado.
+- **Arquivos:** `frontend/public/`, `frontend/index.html`
+- **Branch:** `feat/compartilhamento`
+- **Depende de:** tarefas 10 e 23
+
+Pronto quando:
+
+- [ ] Título, descrição e texto da imagem estão iguais ao briefing.
+- [ ] A imagem tem 1200 x 630 e continua legível em tamanho pequeno.
+- [ ] Depois do merge, o endereço completo da imagem abre no site público.
+
+#### 25. API: entrada no painel com senha
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar `POST /api/painel/entrar` e `POST /api/painel/sair`, com a sessão da seção 7.3.
+- **Arquivos:** `backend/main.py`, `backend/painel.py`, `backend/banco.py`
+- **Branch:** `feat/api-painel-entrada`
+- **Depende de:** tarefa 16
+
+Pronto quando:
+
+- [ ] Senha certa responde `204` com o cookie da seção 7.3.
+- [ ] Senha errada ou vazia responde `401`.
+- [ ] Sem `PAINEL_SENHA`, a resposta é `503`.
+- [ ] Sair apaga a sessão no banco.
+
+#### 26. API: limite de tentativas
+
+- **Quem:** Dev Back
+- **O que fazer:** Bloquear novas entradas depois de 10 senhas erradas em 15 minutos.
+- **Arquivos:** `backend/painel.py`, `backend/banco.py`
+- **Branch:** `feat/api-painel-limite`
+- **Depende de:** tarefa 25
+
+Pronto quando:
+
+- [ ] Depois de 10 erros, a próxima tentativa responde `429`, mesmo com a senha certa.
+- [ ] Depois de 15 minutos, a entrada volta a funcionar.
+- [ ] Nenhum endereço IP é guardado.
+
+#### 27. API: números do painel
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar `GET /api/painel`.
+- **Arquivos:** `backend/painel.py`, `backend/banco.py`
+- **Branch:** `feat/api-painel-numeros`
+- **Depende de:** tarefa 26
+
+Pronto quando:
+
+- [ ] Com a sessão, responde o JSON da seção 7.3, e os números batem com os inscritos de teste.
+- [ ] Sem cookie responde `sem_acesso`, e com sessão vencida responde `acesso_terminou`.
+- [ ] Nenhum e-mail aparece na resposta.
+
+#### 28. Tela de senha do painel
+
+- **Quem:** Dev Front
+- **O que fazer:** Pedir a senha em `/painel` e mostrar o total só depois da entrada.
+- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/painel-senha`
+- **Depende de:** tarefas 24 e 27
+
+Pronto quando:
+
+- [ ] Sem entrar, nenhum número aparece.
+- [ ] Senha errada, muitas tentativas e acesso terminado mostram cada um o seu texto.
+- [ ] Depois de entrar, o total é igual ao da API, e recarregar mantém o acesso.
+- [ ] "Sair" volta para a tela de senha.
+- [ ] A página tem `noindex`.
+
+#### 29. Painel: inscritos por dia
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar o bloco "Inscritos por dia".
+- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/painel-dias`
+- **Depende de:** tarefa 28
+
+Pronto quando:
+
+- [ ] Os dias e os totais são iguais aos da API, do mais novo para o mais antigo.
+- [ ] O bloco é legível em 360 px, sem rolagem horizontal.
+
+#### 30. Painel: de onde vieram
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar o bloco "De onde vieram".
+- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/painel-origem`
+- **Depende de:** tarefa 29
+
+Pronto quando:
+
+- [ ] As 4 origens aparecem, também quando o número é 0.
+- [ ] A soma é igual ao total de inscritos.
+
+#### 31. Painel: indicações
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar o bloco "Indicações".
+- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/painel-indicacoes`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Os dois números são iguais aos da API.
+- [ ] Nenhum nome, e-mail ou código aparece.
+
+#### 32. Painel: o que estudam
+
+- **Quem:** Dev Front
+- **O que fazer:** Adicionar o bloco "O que estudam".
+- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/painel-estudos`
+- **Depende de:** tarefa 31
+
+Pronto quando:
+
+- [ ] As 4 opções e "Sem resposta" aparecem, também quando o número é 0.
+- [ ] A soma é igual ao total de inscritos.
+
+#### 33. Fechar a rota aberta do total
+
+- **Quem:** Dev Back
+- **O que fazer:** Remover `GET /api/inscritos/total`.
+- **Arquivos:** `backend/main.py`, `backend/README.md`
+- **Branch:** `feat/fechar-total`
+- **Depende de:** tarefa 28
+
+Pronto quando:
+
+- [ ] A rota responde `404`.
+- [ ] O painel com senha continua mostrando o total.
+- [ ] Sem a senha, nenhuma rota da API mostra números.
