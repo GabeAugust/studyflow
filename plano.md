@@ -262,14 +262,14 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 
 | # | Tarefa | Quem | Depende de | Estado | PR |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Projeto React com a landing page igual à atual | Dev Front | — | em teste | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
-| 2 | Formulário em React | Dev Front | 1 | a fazer | — |
+| 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
+| 2 | Formulário em React | Dev Front | 1 | fazendo | — |
 | 3 | Painel em React | Dev Front | 2 | a fazer | — |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
-| 8 | API ligada ao Neon | Dev Back | 7 | fazendo | — |
+| 8 | API ligada ao Neon | Dev Back | 7 | em teste | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | a fazer | — |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | a fazer | — |
 | 11 | API sem CORS | Dev Back | 10 | a fazer | — |
@@ -308,11 +308,11 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 
 Pronto quando:
 
-- [ ] `npm ci` e `npm run build` passam numa cópia limpa.
-- [ ] A landing page tem os mesmos textos e a mesma aparência da versão 1.
-- [ ] O formulário mostra sucesso, inválido, repetido e falha.
-- [ ] `/painel.html` mostra o total da API.
-- [ ] `node_modules` e `dist` não estão no PR.
+- [x] `npm ci` e `npm run build` passam numa cópia limpa.
+- [x] A landing page tem os mesmos textos e a mesma aparência da versão 1.
+- [x] O formulário mostra sucesso, inválido, repetido e falha.
+- [x] `/painel.html` mostra o total da API.
+- [x] `node_modules` e `dist` não estão no PR.
 
 #### 2. Formulário em React
 
