@@ -274,12 +274,12 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | pronta | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
-| 13 | API: origem da inscrição | Dev Back | 12 | em teste | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
-| 16 | API: exclusão de dados | Dev Back | 13 | a fazer | — |
+| 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
+| 16 | API: exclusão de dados | Dev Back | 13 | fazendo | — |
 | 14 | API: consulta de convites | Dev Back | 16 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
-| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | a fazer | — |
+| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | fazendo | — |
 | 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
 | 21 | Página de privacidade | Dev Front | 20 | a fazer | — |
@@ -488,9 +488,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] `linkedin` e `instagram` são gravados como enviados.
-- [ ] Convite existente grava `indicacao`, mesmo junto com `linkedin`.
-- [ ] Valor desconhecido ou convite inexistente grava `direto`, e a inscrição é feita.
+- [x] `linkedin` e `instagram` são gravados como enviados.
+- [x] Convite existente grava `indicacao`, mesmo junto com `linkedin`.
+- [x] Valor desconhecido ou convite inexistente grava `direto`, e a inscrição é feita.
 
 #### 14. API: consulta de convites
 
