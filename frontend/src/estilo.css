@@ -101,9 +101,9 @@ footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
 @media (prefers-reduced-motion: no-preference) {
   /* Entrada curta (máx. 0,5 s com atraso). O formulário já pode ser usado durante ela. */
   @keyframes entrada { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  .hero-texto { animation: entrada 0.4s ease-out both; }
-  .form { animation: entrada 0.4s ease-out 0.1s both; }
-  .cartao-beneficio { animation: entrada 0.35s ease-out both; }
+  .hero-texto { animation: entrada 0.4s ease-out backwards; }
+  .form { animation: entrada 0.4s ease-out 0.1s backwards; }
+  .cartao-beneficio { animation: entrada 0.35s ease-out backwards; }
   .cartao-beneficio:nth-child(2) { animation-delay: 0.075s; }
   .cartao-beneficio:nth-child(3) { animation-delay: 0.15s; }
 
