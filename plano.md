@@ -267,7 +267,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | pronta | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | pronta | [#11](https://github.com/GabeAugust/studyflow/pull/11) |
-| 6 | Animações leves | Dev Front | 5 | fazendo | [#13](https://github.com/GabeAugust/studyflow/pull/13) |
+| 6 | Animações leves | Dev Front | 5 | em teste | [#13](https://github.com/GabeAugust/studyflow/pull/13) |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
