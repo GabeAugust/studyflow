@@ -263,8 +263,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | # | Tarefa | Quem | Depende de | Estado | PR |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
-| 2 | Formulário em React | Dev Front | 1 | em teste | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
-| 3 | Painel em React | Dev Front | 2 | a fazer | — |
+| 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
+| 3 | Painel em React | Dev Front | 2 | fazendo | — |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | a fazer | — |
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
@@ -324,10 +324,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Campo vazio mostra o erro sem chamar a API.
-- [ ] `201`, `422`, `409` e API parada mostram cada um o seu texto, sem recarregar a página.
-- [ ] O botão mostra "Enviando...", fica desativado e volta ao normal em todos os casos.
-- [ ] O campo é limpo só no sucesso.
+- [x] Campo vazio mostra o erro sem chamar a API.
+- [x] `201`, `422`, `409` e API parada mostram cada um o seu texto, sem recarregar a página.
+- [x] O botão mostra "Enviando...", fica desativado e volta ao normal em todos os casos.
+- [x] O campo é limpo só no sucesso.
 
 #### 3. Painel em React
 
