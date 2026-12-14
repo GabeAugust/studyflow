@@ -273,7 +273,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | em teste | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
 | 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
-| 12 | API: código e chave do convite | Dev Back | 10 | fazendo | — |
+| 12 | API: código e chave do convite | Dev Back | 10 | em teste | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | a fazer | — |
 | 14 | API: consulta de convites | Dev Back | 13 | a fazer | — |
 | 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
