@@ -115,13 +115,27 @@ def codigo_da_chave(chave):
     return hashlib.sha256(chave.encode()).hexdigest()[:16]
 
 
-def inserir_inscrito(email, codigo):
-    """Salva o e-mail e o código (nunca a chave). Levanta EmailRepetido só se o conflito for no e-mail."""
+def inserir_inscrito(email, codigo, origem="direto", convite=None):
+    """Salva o e-mail e o código (nunca a chave). Levanta EmailRepetido só se o conflito for no e-mail.
+
+    origem: "direto", "linkedin" ou "instagram". convite: código de quem convidou (ou None).
+    Se o convite existir, a origem vira "indicacao". Se não existir, é ignorado.
+    """
     criar_tabela()
     agora = datetime.now(timezone.utc).isoformat()  # data e hora em UTC
     conn = conectar()
     try:
-        conn.execute("INSERT INTO inscritos (email, criado_em, codigo) VALUES (?, ?, ?)", (email, agora, codigo))
+        # Um só comando: procura o convite e grava junto. Assim, se o convite for apagado
+        # um instante depois, a inscrição não falha (e nunca aponta para um código que sumiu).
+        conn.execute(
+            """INSERT INTO inscritos (email, criado_em, codigo, origem, convidado_por)
+               SELECT CAST(? AS TEXT), CAST(? AS TEXT), CAST(? AS TEXT),
+                      CASE WHEN c.codigo IS NULL THEN CAST(? AS TEXT) ELSE 'indicacao' END,
+                      c.codigo
+               FROM (SELECT CAST(? AS TEXT) AS procurado) p
+               LEFT JOIN inscritos c ON c.codigo = p.procurado""",
+            (email, agora, codigo, origem, convite),
+        )
         conn.commit()
     except Exception as e:
         # Só o conflito do e-mail é "repetido". Qualquer outro erro vira 503.

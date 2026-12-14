@@ -70,11 +70,19 @@ async def criar_inscrito(request: Request):
     if email is None:
         return erro(422, "email_invalido", MSG_INVALIDO)
 
+    # origem e convite são opcionais. Valor estranho nunca impede a inscrição:
+    # a origem cai em "direto" e o convite é ignorado.
+    origem = corpo.get("origem")
+    origem = origem if origem in ("linkedin", "instagram") else "direto"
+    convite = corpo.get("convite")
+    # Só o formato exato do código (16 caracteres de 0-9 e a-f) é aceito.
+    convite = convite if isinstance(convite, str) and re.fullmatch(r"[0-9a-f]{16}", convite) else None
+
     # A chave é particular e só aparece nesta resposta. O banco guarda só o código.
     chave = secrets.token_urlsafe(24)
     codigo = banco.codigo_da_chave(chave)
     try:
-        await run_in_threadpool(banco.inserir_inscrito, email, codigo)
+        await run_in_threadpool(banco.inserir_inscrito, email, codigo, origem, convite)
     except banco.EmailRepetido:
         return erro(409, "email_repetido", MSG_REPETIDO)
     return JSONResponse(
