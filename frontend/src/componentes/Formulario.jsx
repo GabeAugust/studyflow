@@ -10,7 +10,10 @@ const MENSAGENS = {
   falha: "Não foi possível fazer sua inscrição. Tente de novo em instantes.",
 };
 
-export default function Formulario() {
+// Código de convite: 16 caracteres de 0-9 e a-f
+const CODIGO_VALIDO = /^[0-9a-f]{16}$/;
+
+export default function Formulario({ entrada = {} }) {
   const [email, setEmail] = useState(""); // o que a pessoa digitou
   const [resultado, setResultado] = useState(null); // null ou uma chave de MENSAGENS
   const [codigo, setCodigo] = useState(null); // código público do convite (só após o sucesso)
@@ -28,7 +31,7 @@ export default function Formulario() {
 
     setEnviando(true);
     setCodigo(null); // some o bloco antigo, para não ficar com a mensagem errada
-    const r = await inscrever(limpo);
+    const r = await inscrever(limpo, entrada);
     setResultado(r.resultado);
     if (r.resultado === "sucesso") setCodigo(r.codigo);
     if (r.resultado === "sucesso") setEmail(""); // limpa o campo só no sucesso
@@ -37,6 +40,9 @@ export default function Formulario() {
 
   return (
     <form className="form" onSubmit={aoEnviar} noValidate>
+      {CODIGO_VALIDO.test(entrada.convite || "") && (
+        <p className="convite-aviso">Você recebeu um convite para o StudyFlow.</p>
+      )}
       <label htmlFor="email">Seu e-mail</label>
       <input
         id="email"

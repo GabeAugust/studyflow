@@ -3,12 +3,13 @@
 // Envia o e-mail. Devolve { resultado, codigo }.
 // resultado: "sucesso", "invalido", "repetido" ou "falha".
 // codigo: o código público do convite (só no sucesso). A chave particular não é guardada.
-export async function inscrever(email) {
+// "entrada" pode ter "origem" e "convite" (só os que existirem no endereço).
+export async function inscrever(email, entrada = {}) {
   try {
     const resposta = await fetch("/api/inscritos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, ...entrada }),
     });
     if (resposta.status === 201) {
       const dados = await resposta.json().catch(() => ({}));

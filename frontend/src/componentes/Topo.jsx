@@ -1,6 +1,6 @@
 import Formulario from "./Formulario.jsx";
 
-export default function Topo() {
+export default function Topo({ entrada }) {
   return (
     <header className="hero">
       <div className="container hero-grade">
@@ -10,7 +10,7 @@ export default function Topo() {
           <h1>Seus estudos de TI, finalmente organizados</h1>
           <p className="subtitulo">O StudyFlow reúne o que você precisa estudar e mostra o próximo passo. Entre na lista de espera e saiba primeiro quando o app chegar.</p>
         </div>
-        <Formulario />
+        <Formulario entrada={entrada} />
       </div>
     </header>
   );
