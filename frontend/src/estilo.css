@@ -122,3 +122,9 @@ footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
 .convite input { margin-bottom: 0; font-size: 0.95rem; }
 /* Rótulo só para leitor de tela */
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Aviso para quem chega por um convite (no alto do cartão do formulário) */
+.convite-aviso {
+  margin: 0 0 16px; padding: 10px 12px; font-weight: 600; border-left: 6px solid #10B981;
+  background: rgba(16, 185, 129, 0.12); border-radius: 4px;
+}
