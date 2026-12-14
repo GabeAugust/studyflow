@@ -266,8 +266,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
 | 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
 | 4 | Primeira tela com visual novo | Dev Front | 3 | pronta | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
-| 5 | Benefícios em cartões com ícones | Dev Front | 4 | em teste | [#11](https://github.com/GabeAugust/studyflow/pull/11) |
-| 6 | Animações leves | Dev Front | 5 | a fazer | — |
+| 5 | Benefícios em cartões com ícones | Dev Front | 4 | pronta | [#11](https://github.com/GabeAugust/studyflow/pull/11) |
+| 6 | Animações leves | Dev Front | 5 | fazendo | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
 | 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
 | 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
@@ -369,9 +369,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os 3 cartões têm ícone, título e frase do briefing.
-- [ ] Os ícones estão no projeto, sem arquivo de outro site.
-- [ ] Os cartões ficam em coluna no celular e lado a lado no computador.
+- [x] Os 3 cartões têm ícone, título e frase do briefing.
+- [x] Os ícones estão no projeto, sem arquivo de outro site.
+- [x] Os cartões ficam em coluna no celular e lado a lado no computador.
 
 #### 6. Animações leves
 
