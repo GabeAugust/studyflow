@@ -75,7 +75,8 @@ async def criar_inscrito(request: Request):
     origem = corpo.get("origem")
     origem = origem if origem in ("linkedin", "instagram") else "direto"
     convite = corpo.get("convite")
-    convite = convite if isinstance(convite, str) and len(convite) <= 64 else None
+    # Só o formato exato do código (16 caracteres de 0-9 e a-f) é aceito.
+    convite = convite if isinstance(convite, str) and re.fullmatch(r"[0-9a-f]{16}", convite) else None
 
     # A chave é particular e só aparece nesta resposta. O banco guarda só o código.
     chave = secrets.token_urlsafe(24)
