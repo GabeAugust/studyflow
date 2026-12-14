@@ -269,8 +269,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 5 | Benefícios em cartões com ícones | Dev Front | 4 | a fazer | — |
 | 6 | Animações leves | Dev Front | 5 | a fazer | — |
 | 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
-| 8 | API ligada ao Neon | Dev Back | 7 | em teste | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
-| 9 | Resposta clara quando o banco falha | Dev Back | 8 | a fazer | — |
+| 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
+| 9 | Resposta clara quando o banco falha | Dev Back | 8 | fazendo | — |
 | 10 | Publicação na Vercel | Dev Back | 3, 9 | a fazer | — |
 | 11 | API sem CORS | Dev Back | 10 | a fazer | — |
 | 12 | API: código e chave do convite | Dev Back | 10 | a fazer | — |
@@ -414,9 +414,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Com `DATABASE_URL` de um Postgres local de teste, as rotas respondem como na seção 5.
-- [ ] Sem `DATABASE_URL`, a API continua em SQLite.
-- [ ] Nenhum endereço de banco aparece no código, no PR ou nos registros da API.
+- [x] Com `DATABASE_URL` de um Postgres local de teste, as rotas respondem como na seção 5.
+- [x] Sem `DATABASE_URL`, a API continua em SQLite.
+- [x] Nenhum endereço de banco aparece no código, no PR ou nos registros da API.
 
 #### 9. Resposta clara quando o banco falha
 
