@@ -32,7 +32,7 @@ h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 16px; }
 /* Formulário em destaque: cartão branco com sombra e faixa índigo no topo */
 .form {
   background: #fff; color: #0F172A; padding: 20px; border-radius: 16px;
-  border-top: 6px solid #4F46E5; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-top: 6px solid #4F46E5; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4); /* sombra índigo, cabe no espaço de baixo do topo */
 }
 .form label { display: block; font-weight: 600; margin-bottom: 6px; }
 .form input {
