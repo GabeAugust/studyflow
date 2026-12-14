@@ -4,21 +4,30 @@ Landing page de lançamento do **StudyFlow**, um app fictício que organiza os e
 
 Este repositório é um **lab com o [OpenBot](https://openbot.run)**. Todo o código é escrito por uma equipe de 5 agentes de IA, que trocam tarefas entre si como um time de produto.
 
-> Status: em construção. O código ainda não foi criado.
+> Status: a versão 1 está pronta, com landing page, API e painel. A versão 2 está em construção: front-end em React, publicação na Vercel e recursos para a lista crescer.
 
-## O que o projeto vai ter
+## O que o projeto tem
 
 1. **Landing page** com nome, slogan, benefícios do app e um formulário de inscrição.
 2. **API** que salva os e-mails da lista de espera, valida o formato e recusa e-mail repetido.
 3. **Painel simples** que mostra o total de inscritos.
 
+## O que entra na versão 2
+
+1. **React:** as mesmas telas, com visual novo.
+2. **Publicação:** site e API na Vercel, com banco externo.
+3. **Crescimento:** convite com link próprio, pergunta opcional, origem das inscrições, painel com senha, imagem de compartilhamento e página de privacidade.
+
+Os detalhes e a ordem estão no [plano.md](plano.md). As ideias para depois estão no [roadmap.md](roadmap.md).
+
 ## Stack
 
-| Parte | Tecnologia |
-| --- | --- |
-| Front-end | HTML, CSS e JavaScript puro |
-| Back-end | Python 3 com FastAPI |
-| Banco de dados | SQLite |
+| Parte | Versão 1 | Versão 2 |
+| --- | --- | --- |
+| Front-end | HTML, CSS e JavaScript puro | React com Vite, em JavaScript |
+| Back-end | Python 3 com FastAPI | Python 3 com FastAPI |
+| Banco de dados | SQLite | Neon (Postgres) no site público e SQLite no computador |
+| Publicação | Só no computador | Vercel |
 
 ## A equipe de agentes
 
@@ -39,30 +48,45 @@ Este repositório é um **lab com o [OpenBot](https://openbot.run)**. Todo o có
 5. O **QA** revisa e testa cada PR:
     - se precisar de correção, comenta no PR e devolve ao Dev;
     - se estiver certo, avisa o CTO.
-6. O **CTO** faz o merge na `main`. O PR do back-end entra primeiro.
+6. O **CTO** faz o merge na `main`. A ordem está no `plano.md`.
 7. A entrega final volta pelo CTO e pelo Marketing até o Gabriel.
 
-## Estrutura planejada
+## Estrutura
 
 ```
 studyflow/
 ├── briefing.md      # briefing do Marketing
 ├── plano.md         # plano técnico e contrato da API (CTO)
-├── backend/         # API em FastAPI + SQLite (Dev Back)
+├── roadmap.md       # ideias para depois, ainda sem código (Marketing)
+├── backend/         # API em FastAPI (Dev Back)
 └── frontend/        # landing page e painel (Dev Front)
 ```
 
 ## Branches
 
-| Branch | Dono |
-| --- | --- |
-| `main` | CTO (só recebe código por PR) |
-| `feat/backend` | Dev Back |
-| `feat/frontend` | Dev Front |
+A `main` é do CTO e só recebe código por PR. Cada PR tem a sua branch, criada a partir da `main` atualizada. A lista está no [plano.md](plano.md).
 
 ## Como rodar
 
-Os comandos vão estar em `backend/README.md` quando o Dev Back terminar a API.
+Abra dois terminais na pasta do projeto.
+
+API:
+
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn main:app --port 8000
+```
+
+Páginas:
+
+```bash
+python3 -m http.server 5500 --bind 127.0.0.1 --directory frontend
+```
+
+- Landing page: `http://127.0.0.1:5500/index.html`
+- Painel: `http://127.0.0.1:5500/painel.html`
 
 ## Sobre o lab
 

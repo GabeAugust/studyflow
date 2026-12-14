@@ -224,3 +224,8 @@ __marimo__/
 
 # Banco SQLite local do StudyFlow
 *.db
+
+# Front-end em React e Vercel
+node_modules/
+.vercel/
+.env.*
