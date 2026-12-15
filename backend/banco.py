@@ -165,17 +165,6 @@ def inserir_inscrito(email, codigo, origem="direto", convite=None):
         conn.close()
 
 
-def contar_inscritos():
-    criar_tabela()
-    conn = conectar()
-    try:
-        return conn.execute("SELECT COUNT(*) FROM inscritos").fetchone()[0]
-    except Exception as e:
-        falhou(e)
-    finally:
-        conn.close()
-
-
 def apagar_inscrito(email):
     """Apaga só a linha desse e-mail (se existir). Quem foi convidado fica na lista:
     o banco zera `convidado_por` deles (ON DELETE SET NULL) e a origem continua "indicacao"."""

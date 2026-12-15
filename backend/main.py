@@ -107,11 +107,6 @@ async def criar_inscrito(request: Request):
     )
 
 
-@app.get("/api/inscritos/total")
-async def total():
-    return {"total": await run_in_threadpool(banco.contar_inscritos)}
-
-
 @app.post("/api/exclusao")
 async def excluir(request: Request):
     # Mesma leitura e limpeza do e-mail da inscrição.
