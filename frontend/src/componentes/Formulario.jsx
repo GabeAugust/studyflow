@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { inscrever } from "../api.js";
+import { useEffect, useState } from "react";
+import { conviteExiste, inscrever } from "../api.js";
 import Convite from "./Convite.jsx";
 import { comEntrada } from "../entrada.js";
 
@@ -21,6 +21,18 @@ export default function Formulario({ entrada = {} }) {
   const [codigo, setCodigo] = useState(null);
   const [chave, setChave] = useState(null);
   const [enviando, setEnviando] = useState(false);
+  const [conviteReal, setConviteReal] = useState(false); // a API confirmou que o convite existe
+
+  // Com um código no formato certo, pergunta à API (uma vez) se ele existe.
+  // Enquanto confere, ou se algo falhar, não há aviso e o formulário segue normal.
+  useEffect(() => {
+    if (!CODIGO_VALIDO.test(entrada.convite || "")) return;
+    let ativo = true;
+    conviteExiste(entrada.convite).then((existe) => {
+      if (ativo) setConviteReal(existe);
+    });
+    return () => { ativo = false; };
+  }, [entrada.convite]);
 
   async function aoEnviar(evento) {
     evento.preventDefault(); // não recarrega a página
@@ -47,7 +59,7 @@ export default function Formulario({ entrada = {} }) {
 
   return (
     <form className="form" onSubmit={aoEnviar} noValidate>
-      {CODIGO_VALIDO.test(entrada.convite || "") && (
+      {conviteReal && (
         <p className="convite-aviso">Você recebeu um convite para o StudyFlow.</p>
       )}
       <label htmlFor="email">Seu e-mail</label>
