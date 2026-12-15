@@ -179,12 +179,14 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 | `POST /api/inscritos` | `{"email", "origem"?, "convite"?}` | `201` `{"email", "mensagem", "codigo", "chave"}`; `409` e `422` como hoje, sem código nem chave |
 | `POST /api/convites` | `{"chave"}` | `200` `{"codigo", "total"}` ou `404` `convite_nao_encontrado` |
 | `POST /api/resposta` | `{"chave", "resposta"}` | `200` `{"mensagem"}`, `404` `convite_nao_encontrado` ou `422` `resposta_invalida` |
+| `POST /api/convite-existe` | `{"codigo"}` | `200` `{"existe": true}` ou `{"existe": false}`; formato errado ou JSON quebrado também respondem `200` com `false` |
 | `POST /api/exclusao` | `{"email"}` | `200` `{"mensagem"}`, igual para e-mail que está ou não na lista, ou `422` `email_invalido` |
 
 - `resposta`: `faculdade`, `curso_tecnico`, `bootcamp` ou `conta_propria`.
 - `origem` gravada, nesta ordem: `convite` existente → `indicacao`; `origem` igual a `linkedin` ou `instagram` → esse valor; qualquer outro caso → `direto`. Valor estranho nunca impede a inscrição.
 - A chave e o e-mail vão sempre no corpo do pedido, nunca no endereço, para não aparecerem em registros de acesso.
 - Excluir uma pessoa mantém os amigos que ela convidou, com a origem `indicacao`.
+- `convite-existe` responde só sim ou não. Nunca mostra e-mail, total ou qualquer dado de quem convida.
 
 ### 7.3 Painel com senha
 
@@ -227,6 +229,7 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 **Crescimento**
 
 - A chave fica depois do `#`, parte do endereço que o navegador não envia ao servidor.
+- O aviso para quem chega por um convite aparece só quando `POST /api/convite-existe` responde `true`. Enquanto confere, ou se a API falhar, não há aviso.
 - Depois da inscrição: mensagem de sucesso, pergunta opcional e bloco do convite, com o link "Ver meus convites".
 - Nada é guardado no navegador: sem cookies e sem `localStorage`. Os links entre a página inicial e a de privacidade levam junto `origem` e `convite`, para a origem não se perder.
 - A página de privacidade pede confirmação antes de apagar.
@@ -276,15 +279,17 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
 | 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
-| 14 | API: consulta de convites | Dev Back | 16 | fazendo | — |
-| 15 | API: resposta da pergunta | Dev Back | 14 | a fazer | — |
+| 14 | API: consulta de convites | Dev Back | 16 | em teste | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
+| 34 | API: conferir se o convite existe | Dev Back | 14 | a fazer | — |
+| 15 | API: resposta da pergunta | Dev Back | 34 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
-| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | em teste | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
-| 19 | Página "Seus convites" | Dev Front | 14, 18 | a fazer | — |
-| 20 | Pergunta opcional | Dev Front | 15, 19 | a fazer | — |
-| 21 | Página de privacidade | Dev Front | 20 | a fazer | — |
+| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
+| 21 | Página de privacidade | Dev Front | 18 | fazendo | — |
 | 22 | Formulário de exclusão | Dev Front | 16, 21 | a fazer | — |
-| 23 | Ícone do site | Dev Front | 22 | a fazer | — |
+| 19 | Página "Seus convites" | Dev Front | 14, 22 | a fazer | — |
+| 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
+| 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
+| 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
 | 25 | API: entrada no painel com senha | Dev Back | 15 | a fazer | — |
 | 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
@@ -506,13 +511,27 @@ Pronto quando:
 - [ ] O total sobe 1 a cada inscrição concluída pelo convite.
 - [ ] Chave errada, ou o código público no lugar dela, responde `404`.
 
+#### 34. API: conferir se o convite existe
+
+- **Quem:** Dev Back
+- **O que fazer:** Criar `POST /api/convite-existe`.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-convite-existe`
+- **Depende de:** tarefa 14
+
+Pronto quando:
+
+- [ ] Código de alguém na lista responde `{"existe": true}`.
+- [ ] Código que não existe, de quem apagou os dados, com formato errado ou JSON quebrado responde `{"existe": false}`.
+- [ ] A resposta não traz nenhum outro dado.
+
 #### 15. API: resposta da pergunta
 
 - **Quem:** Dev Back
 - **O que fazer:** Criar `POST /api/resposta`.
 - **Arquivos:** `backend/main.py`, `backend/banco.py`
 - **Branch:** `feat/api-resposta`
-- **Depende de:** tarefa 14
+- **Depende de:** tarefa 34
 
 Pronto quando:
 
@@ -565,9 +584,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] A inscrição por `/?origem=linkedin` e por `/?origem=instagram` grava a origem certa.
-- [ ] A inscrição por `/?convite=<codigo>` grava `indicacao` e mostra o aviso do briefing.
-- [ ] Sem esses dados no endereço, a origem é `direto` e não há aviso.
+- [x] A inscrição por `/?origem=linkedin` e por `/?origem=instagram` grava a origem certa.
+- [x] A inscrição por `/?convite=<codigo>` grava `indicacao` e mostra o aviso do briefing.
+- [x] Sem esses dados no endereço, a origem é `direto` e não há aviso.
 
 #### 19. Página "Seus convites"
 
@@ -575,7 +594,7 @@ Pronto quando:
 - **O que fazer:** Criar `/convites`, com o link e a contagem, e o link "Ver meus convites" no bloco do convite.
 - **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/Convites.jsx`
 - **Branch:** `feat/pagina-convites`
-- **Depende de:** tarefas 14 e 18
+- **Depende de:** tarefas 14 e 22
 
 Pronto quando:
 
@@ -584,13 +603,27 @@ Pronto quando:
 - [ ] Com a API parada, aparece o texto de erro ao carregar.
 - [ ] A chave fica só depois do `#`, e a página tem `noindex`.
 
+#### 35. Aviso só para convite que existe
+
+- **Quem:** Dev Front
+- **O que fazer:** Mostrar o aviso do convite só quando `POST /api/convite-existe` responder `true`.
+- **Arquivos:** `frontend/src/componentes/Formulario.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/aviso-convite`
+- **Depende de:** tarefas 34 e 19
+
+Pronto quando:
+
+- [ ] Convite de alguém na lista mostra o aviso.
+- [ ] Código que não existe não mostra o aviso, e a inscrição grava `direto`.
+- [ ] Com a API parada, não há aviso, e o formulário funciona como antes.
+
 #### 20. Pergunta opcional
 
 - **Quem:** Dev Front
 - **O que fazer:** Mostrar "O que você estuda?" depois da inscrição salva.
 - **Arquivos:** `frontend/src/componentes/Pergunta.jsx`, `frontend/src/api.js`
 - **Branch:** `feat/pergunta`
-- **Depende de:** tarefas 15 e 19
+- **Depende de:** tarefas 15 e 35
 
 Pronto quando:
 
@@ -604,7 +637,7 @@ Pronto quando:
 - **O que fazer:** Criar `/privacidade` e os links "Privacidade" no rodapé e perto do formulário. A parte "Como pedir a exclusão" entra na tarefa 22, junto com o formulário.
 - **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/Privacidade.jsx`, rodapé e formulário
 - **Branch:** `feat/privacidade`
-- **Depende de:** tarefa 20
+- **Depende de:** tarefa 18
 
 Pronto quando:
 
@@ -633,7 +666,7 @@ Pronto quando:
 - **O que fazer:** Criar o ícone em índigo e branco.
 - **Arquivos:** `frontend/public/`, `frontend/index.html`
 - **Branch:** `feat/icone`
-- **Depende de:** tarefa 22
+- **Depende de:** tarefa 20
 
 Pronto quando:
 

@@ -109,6 +109,7 @@ Branco é o fundo neutro. Transparências e degradês dessas cores são permitid
 - O link não pode mostrar o e-mail de quem convida.
 - Digitar um e-mail que já está na lista não mostra o link nem os números dessa pessoa.
 - Não há prêmio nem lugar melhor na fila.
+- O aviso "Você recebeu um convite para o StudyFlow." aparece só quando o código do convite existe. Código inexistente: sem aviso, e a inscrição conta como Direto.
 
 | Elemento | Texto exato |
 | --- | --- |
