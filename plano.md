@@ -295,12 +295,12 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 25 | API: entrada no painel com senha | Dev Back | 15 | pronta | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
 | 26 | API: limite de tentativas | Dev Back | 25 | pronta | [#27](https://github.com/GabeAugust/studyflow/pull/27) |
 | 27 | API: números do painel | Dev Back | 26 | pronta | [#29](https://github.com/GabeAugust/studyflow/pull/29) |
-| 28 | Tela de senha do painel | Dev Front | 24, 27 | em teste | [#32](https://github.com/GabeAugust/studyflow/pull/32) |
-| 29 | Painel: inscritos por dia | Dev Front | 28 | a fazer | — |
+| 28 | Tela de senha do painel | Dev Front | 24, 27 | pronta | [#32](https://github.com/GabeAugust/studyflow/pull/32) |
+| 29 | Painel: inscritos por dia | Dev Front | 28 | fazendo | — |
 | 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
 | 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
 | 32 | Painel: o que estudam | Dev Front | 31 | a fazer | — |
-| 33 | Fechar a rota aberta do total | Dev Back | 28 | a fazer | — |
+| 33 | Fechar a rota aberta do total | Dev Back | 28 | fazendo | — |
 
 ### Etapa A: React
 
@@ -743,11 +743,11 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Sem entrar, nenhum número aparece.
-- [ ] Senha errada, muitas tentativas e acesso terminado mostram cada um o seu texto.
-- [ ] Depois de entrar, o total é igual ao da API, e recarregar mantém o acesso.
-- [ ] "Sair" volta para a tela de senha.
-- [ ] A página tem `noindex`.
+- [x] Sem entrar, nenhum número aparece.
+- [x] Senha errada, muitas tentativas e acesso terminado mostram cada um o seu texto.
+- [x] Depois de entrar, o total é igual ao da API, e recarregar mantém o acesso.
+- [x] "Sair" volta para a tela de senha.
+- [x] A página tem `noindex`.
 
 #### 29. Painel: inscritos por dia
 
