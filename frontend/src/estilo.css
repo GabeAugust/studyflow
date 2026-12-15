@@ -137,3 +137,10 @@ footer :focus-visible { outline-color: #fff; }
 .privacidade h2 { font-size: 1.25rem; margin: 28px 0 8px; }
 .privacidade p, .privacidade ul { margin: 0 0 12px; }
 .privacidade ul { padding-left: 22px; }
+
+/* Formulário de exclusão (página de privacidade): usa o cartão .form */
+.form-exclusao { margin: 16px 0 24px; animation: none; }
+.confirmacao { margin-top: 12px; padding: 12px; border-left: 6px solid #4F46E5; background: rgba(79, 70, 229, 0.08); border-radius: 4px; }
+.confirmacao p { margin: 0 0 4px; font-weight: 600; }
+/* Botão secundário: contorno índigo, texto azul-noite */
+button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5; }
