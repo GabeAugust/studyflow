@@ -132,3 +132,17 @@ async def consultar_convites(request: Request):
         return erro(404, "convite_nao_encontrado", MSG_SEM_CONVITE)
     # Só o código e o total: nunca e-mail nem a chave.
     return {"codigo": codigo, "total": total}
+
+
+@app.post("/api/convite-existe")
+async def convite_existe(request: Request):
+    # Qualquer entrada ruim vira {"existe": false}; só o banco fora do ar dá 503.
+    try:
+        corpo = await request.json()
+    except Exception:
+        return {"existe": False}
+    codigo = corpo.get("codigo") if isinstance(corpo, dict) else None
+    if not isinstance(codigo, str) or not re.fullmatch(r"[0-9a-f]{16}", codigo):
+        return {"existe": False}
+    # Só responde se existe: nunca e-mail, total nem outro dado.
+    return {"existe": await run_in_threadpool(banco.codigo_existe, codigo)}
