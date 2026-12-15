@@ -27,15 +27,48 @@ export async function inscrever(email, entrada = {}) {
   }
 }
 
-// Busca o total de inscritos. Devolve um número inteiro, ou null se der erro.
-export async function buscarTotal() {
+// Lê o painel (o cookie da sessão vai sozinho, na mesma origem).
+// Devolve {estado:"ok", total}, {estado:"sem_acesso"}, {estado:"acesso_terminou"} ou {estado:"falha"}.
+export async function lerPainel() {
   try {
-    const resposta = await fetch("/api/inscritos/total");
-    if (!resposta.ok) return null;
+    const resposta = await fetch("/api/painel");
+    if (resposta.status === 401) {
+      const dados = await resposta.json();
+      return { estado: dados.erro === "acesso_terminou" ? "acesso_terminou" : "sem_acesso" };
+    }
+    if (resposta.status !== 200) return { estado: "falha" }; // 503 ou outro status
     const dados = await resposta.json();
-    return Number.isInteger(dados.total) ? dados.total : null;
+    if (!Number.isInteger(dados.total)) return { estado: "falha" };
+    return { estado: "ok", total: dados.total };
   } catch {
-    return null; // sem conexão ou resposta que não é JSON
+    return { estado: "falha" }; // sem conexão ou resposta que não é JSON
+  }
+}
+
+// Entra no painel. A senha vai só no corpo do pedido.
+// Devolve "ok" (204), "incorreta" (401), "muitas" (429) ou "falha" (503, outro status, sem conexão).
+export async function entrarNoPainel(senha) {
+  try {
+    const resposta = await fetch("/api/painel/entrar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ senha }),
+    });
+    if (resposta.status === 204) return "ok";
+    if (resposta.status === 401) return "incorreta";
+    if (resposta.status === 429) return "muitas";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}
+
+// Sai do painel (a API apaga a sessão e o cookie). O resultado não muda a tela.
+export async function sairDoPainel() {
+  try {
+    await fetch("/api/painel/sair", { method: "POST" });
+  } catch {
+    // sem conexão: a tela volta para a senha do mesmo jeito
   }
 }
 
