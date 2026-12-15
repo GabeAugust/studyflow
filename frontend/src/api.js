@@ -54,7 +54,12 @@ export async function lerPainel() {
     const indOk = ind !== null && typeof ind === "object" &&
       ["inscritos", "pessoas"].every((k) => Number.isInteger(ind[k]) && ind[k] >= 0);
     if (!indOk) return { estado: "falha" };
-    return { estado: "ok", total: dados.total, dias, origens, indicacoes: { inscritos: ind.inscritos, pessoas: ind.pessoas } };
+    // estudos: objeto com as 5 chaves, cada uma um inteiro >= 0. Senão, falha.
+    const est = dados.estudos;
+    const estOk = est !== null && typeof est === "object" &&
+      ["faculdade", "curso_tecnico", "bootcamp", "conta_propria", "sem_resposta"].every((k) => Number.isInteger(est[k]) && est[k] >= 0);
+    if (!estOk) return { estado: "falha" };
+    return { estado: "ok", total: dados.total, dias, origens, indicacoes: { inscritos: ind.inscritos, pessoas: ind.pessoas }, estudos: est };
   } catch {
     return { estado: "falha" }; // sem conexão ou resposta que não é JSON
   }
