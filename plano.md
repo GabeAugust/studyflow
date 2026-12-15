@@ -295,7 +295,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 25 | API: entrada no painel com senha | Dev Back | 15 | pronta | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
 | 26 | API: limite de tentativas | Dev Back | 25 | pronta | [#27](https://github.com/GabeAugust/studyflow/pull/27) |
 | 27 | API: números do painel | Dev Back | 26 | pronta | [#29](https://github.com/GabeAugust/studyflow/pull/29) |
-| 28 | Tela de senha do painel | Dev Front | 24, 27 | fazendo | — |
+| 28 | Tela de senha do painel | Dev Front | 24, 27 | em teste | [#32](https://github.com/GabeAugust/studyflow/pull/32) |
 | 29 | Painel: inscritos por dia | Dev Front | 28 | a fazer | — |
 | 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
 | 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
