@@ -291,11 +291,11 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 35 | Aviso só para convite que existe | Dev Front | 34, 19 | pronta | [#26](https://github.com/GabeAugust/studyflow/pull/26) |
 | 20 | Pergunta opcional | Dev Front | 15, 35 | pronta | [#28](https://github.com/GabeAugust/studyflow/pull/28) |
 | 23 | Ícone do site | Dev Front | 20 | pronta | [#30](https://github.com/GabeAugust/studyflow/pull/30) |
-| 24 | Prévia do link nas redes | Dev Front | 10, 23 | em teste | [#31](https://github.com/GabeAugust/studyflow/pull/31) |
+| 24 | Prévia do link nas redes | Dev Front | 10, 23 | pronta | [#31](https://github.com/GabeAugust/studyflow/pull/31) |
 | 25 | API: entrada no painel com senha | Dev Back | 15 | pronta | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
 | 26 | API: limite de tentativas | Dev Back | 25 | pronta | [#27](https://github.com/GabeAugust/studyflow/pull/27) |
 | 27 | API: números do painel | Dev Back | 26 | pronta | [#29](https://github.com/GabeAugust/studyflow/pull/29) |
-| 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
+| 28 | Tela de senha do painel | Dev Front | 24, 27 | fazendo | — |
 | 29 | Painel: inscritos por dia | Dev Front | 28 | a fazer | — |
 | 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
 | 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
@@ -684,9 +684,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Título, descrição e texto da imagem estão iguais ao briefing.
-- [ ] A imagem tem 1200 x 630 e continua legível em tamanho pequeno.
-- [ ] Depois do merge, o endereço completo da imagem abre no site público.
+- [x] Título, descrição e texto da imagem estão iguais ao briefing.
+- [x] A imagem tem 1200 x 630 e continua legível em tamanho pequeno.
+- [x] Depois do merge, o endereço completo da imagem abre no site público.
 
 #### 25. API: entrada no painel com senha
 
