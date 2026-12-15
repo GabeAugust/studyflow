@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { conviteExiste, inscrever } from "../api.js";
 import Convite from "./Convite.jsx";
+import Pergunta from "./Pergunta.jsx";
 import { comEntrada } from "../entrada.js";
 
 // Texto de cada resultado (do briefing)
@@ -85,6 +86,8 @@ export default function Formulario({ entrada = {} }) {
       >
         {resultado ? MENSAGENS[resultado] : ""}
       </p>
+      {/* key: uma inscrição nova mostra a pergunta de novo */}
+      {resultado === "sucesso" && chave && <Pergunta key={chave} chave={chave} />}
       {resultado === "sucesso" && codigo && <Convite codigo={codigo} chave={chave} />}
     </form>
   );

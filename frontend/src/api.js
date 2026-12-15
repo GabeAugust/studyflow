@@ -92,3 +92,19 @@ export async function conviteExiste(codigo) {
     return false;
   }
 }
+
+// Envia a resposta da pergunta opcional. A chave do convite vai no corpo do pedido.
+// Devolve true só quando a API responde 200. Qualquer outra coisa (404, 422, 503,
+// outro status ou sem conexão) vira false.
+export async function enviarResposta(chave, resposta) {
+  try {
+    const r = await fetch("/api/resposta", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chave, resposta }),
+    });
+    return r.status === 200;
+  } catch {
+    return false;
+  }
+}
