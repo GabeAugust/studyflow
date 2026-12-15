@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 import banco
+import painel
 
 # Formato aceito de e-mail (já em minúsculas).
 EMAIL_REGEX = r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}"
@@ -36,6 +37,16 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(painel.router)
+
+
+# Nada do painel fica guardado em cache (vale também para erros).
+@app.middleware("http")
+async def sem_cache_no_painel(request: Request, call_next):
+    resposta = await call_next(request)
+    if request.url.path.startswith("/api/painel"):
+        resposta.headers["Cache-Control"] = "no-store"
+    return resposta
 
 
 def erro(status, codigo, mensagem):
