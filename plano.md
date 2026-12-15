@@ -289,7 +289,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 22 | Formulário de exclusão | Dev Front | 16, 21 | pronta | [#22](https://github.com/GabeAugust/studyflow/pull/22) |
 | 19 | Página "Seus convites" | Dev Front | 14, 22 | pronta | [#24](https://github.com/GabeAugust/studyflow/pull/24) |
 | 35 | Aviso só para convite que existe | Dev Front | 34, 19 | pronta | [#26](https://github.com/GabeAugust/studyflow/pull/26) |
-| 20 | Pergunta opcional | Dev Front | 15, 35 | fazendo | — |
+| 20 | Pergunta opcional | Dev Front | 15, 35 | em teste | [#28](https://github.com/GabeAugust/studyflow/pull/28) |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
 | 25 | API: entrada no painel com senha | Dev Back | 15 | pronta | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
