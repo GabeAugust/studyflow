@@ -21,6 +21,15 @@ CREATE TABLE IF NOT EXISTS inscritos (
 """
 
 
+# Sessões do painel: só o SHA-256 do valor do cookie e o vencimento (UTC).
+TABELA_SESSOES = """
+CREATE TABLE IF NOT EXISTS sessoes (
+    hash TEXT PRIMARY KEY,
+    vence_em TEXT NOT NULL
+)
+"""
+
+
 class EmailRepetido(Exception):
     """O e-mail já está na lista."""
 
@@ -102,6 +111,7 @@ def criar_tabela():
     conn = conectar()
     try:
         conn.execute(TABELA)
+        conn.execute(TABELA_SESSOES)
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -212,6 +222,34 @@ def guardar_resposta(codigo, resposta):
         cur = conn.execute("UPDATE inscritos SET resposta = ? WHERE codigo = ?", (resposta, codigo))
         conn.commit()
         return cur.rowcount > 0
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_sessao(hash_sessao, vence_em):
+    """Guarda a sessão (só o hash) e apaga as já vencidas."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        agora = datetime.now(timezone.utc).isoformat()
+        conn.execute("DELETE FROM sessoes WHERE vence_em < ?", (agora,))
+        conn.execute("INSERT INTO sessoes (hash, vence_em) VALUES (?, ?)", (hash_sessao, vence_em))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_sessao(hash_sessao):
+    """Apaga a sessão. Sem erro se ela não existir."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        conn.execute("DELETE FROM sessoes WHERE hash = ?", (hash_sessao,))
+        conn.commit()
     except Exception as e:
         falhou(e)
     finally:
