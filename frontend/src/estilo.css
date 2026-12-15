@@ -128,3 +128,12 @@ footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
   margin: 0 0 16px; padding: 10px 12px; font-weight: 600; border-left: 6px solid #10B981;
   background: rgba(16, 185, 129, 0.12); border-radius: 4px;
 }
+
+/* Links de privacidade e página de privacidade */
+.link-discreto { color: #0F172A; }
+footer a { color: #fff; margin-left: 8px; }
+footer :focus-visible { outline-color: #fff; }
+.privacidade { padding-top: 40px; padding-bottom: 48px; max-width: 720px; }
+.privacidade h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+.privacidade p, .privacidade ul { margin: 0 0 12px; }
+.privacidade ul { padding-left: 22px; }
