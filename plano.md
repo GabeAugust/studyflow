@@ -287,8 +287,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
 | 21 | Página de privacidade | Dev Front | 18 | pronta | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
 | 22 | Formulário de exclusão | Dev Front | 16, 21 | pronta | [#22](https://github.com/GabeAugust/studyflow/pull/22) |
-| 19 | Página "Seus convites" | Dev Front | 14, 22 | em teste | [#24](https://github.com/GabeAugust/studyflow/pull/24) |
-| 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
+| 19 | Página "Seus convites" | Dev Front | 14, 22 | pronta | [#24](https://github.com/GabeAugust/studyflow/pull/24) |
+| 35 | Aviso só para convite que existe | Dev Front | 34, 19 | fazendo | — |
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
@@ -599,10 +599,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os textos para 0, 1 e 2 convites estão iguais ao briefing.
-- [ ] Chave errada ou ausente mostra "Não encontramos este convite. Confira o link.".
-- [ ] Com a API parada, aparece o texto de erro ao carregar.
-- [ ] A chave fica só depois do `#`, e a página tem `noindex`.
+- [x] Os textos para 0, 1 e 2 convites estão iguais ao briefing.
+- [x] Chave errada ou ausente mostra "Não encontramos este convite. Confira o link.".
+- [x] Com a API parada, aparece o texto de erro ao carregar.
+- [x] A chave fica só depois do `#`, e a página tem `noindex`.
 
 #### 35. Aviso só para convite que existe
 
