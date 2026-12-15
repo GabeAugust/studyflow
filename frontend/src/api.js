@@ -74,3 +74,21 @@ export async function consultarConvites(chave) {
     return { estado: "falha" }; // sem conexão ou resposta que não é JSON
   }
 }
+
+// Confere se o código de convite existe. O código vai no corpo do pedido.
+// Devolve true só quando a API responde 200 com {"existe": true}.
+// Qualquer outra coisa (false, 503, outro status, sem conexão) vira false, sem erro na tela.
+export async function conviteExiste(codigo) {
+  try {
+    const resposta = await fetch("/api/convite-existe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo }),
+    });
+    if (resposta.status !== 200) return false;
+    const dados = await resposta.json();
+    return dados.existe === true;
+  } catch {
+    return false;
+  }
+}
