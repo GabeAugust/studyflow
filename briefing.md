@@ -126,6 +126,7 @@ Branco é o fundo neutro. Transparências e degradês dessas cores são permitid
 | Título da página e da aba | Seus convites |
 | Convite não encontrado | Não encontramos este convite. Confira o link. |
 | Erro ao carregar | Não foi possível carregar seus convites. Tente de novo. |
+| Botão depois do erro | Tentar de novo |
 | Aviso para quem chega por um convite | Você recebeu um convite para o StudyFlow. |
 
 ### 6.2 Pergunta opcional
