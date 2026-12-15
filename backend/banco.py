@@ -3,7 +3,7 @@ import hashlib
 import logging
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # O banco fica ao lado deste arquivo, não importa de onde o comando roda.
@@ -26,6 +26,14 @@ TABELA_SESSOES = """
 CREATE TABLE IF NOT EXISTS sessoes (
     hash TEXT PRIMARY KEY,
     vence_em TEXT NOT NULL
+)
+"""
+
+
+# Senhas erradas do painel: só a hora (UTC). Sem IP, sem cookie, sem dado de quem tentou.
+TABELA_TENTATIVAS = """
+CREATE TABLE IF NOT EXISTS tentativas (
+    feito_em TEXT NOT NULL
 )
 """
 
@@ -112,6 +120,7 @@ def criar_tabela():
     try:
         conn.execute(TABELA)
         conn.execute(TABELA_SESSOES)
+        conn.execute(TABELA_TENTATIVAS)
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -249,6 +258,34 @@ def apagar_sessao(hash_sessao):
     conn = conectar()
     try:
         conn.execute("DELETE FROM sessoes WHERE hash = ?", (hash_sessao,))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def erros_recentes(minutos=15):
+    """Apaga as tentativas com mais de 15 minutos e conta as que sobraram."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        limite = (datetime.now(timezone.utc) - timedelta(minutes=minutos)).isoformat()
+        conn.execute("DELETE FROM tentativas WHERE feito_em < ?", (limite,))
+        conn.commit()
+        return conn.execute("SELECT COUNT(*) FROM tentativas").fetchone()[0]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def registrar_erro():
+    """Anota uma senha errada (só a hora)."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        conn.execute("INSERT INTO tentativas (feito_em) VALUES (?)", (datetime.now(timezone.utc).isoformat(),))
         conn.commit()
     except Exception as e:
         falhou(e)

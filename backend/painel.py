@@ -18,6 +18,8 @@ SESSAO = timedelta(hours=8)  # a sessão vale 8 horas
 COOKIE_DIAS = 7  # o cookie dura mais, para a API saber dizer "acesso terminou"
 
 MSG_SENHA = "Senha incorreta. Tente de novo."
+MSG_MUITAS = "Muitas tentativas. Espere um pouco e tente de novo."
+MAX_ERROS = 10  # senhas erradas permitidas em 15 minutos (contagem geral)
 MSG_INDISPONIVEL = "Não foi possível fazer sua inscrição. Tente de novo em instantes."
 
 
@@ -55,12 +57,16 @@ async def entrar(request: Request):
     if not senha:
         # Sem senha configurada o painel fica fechado: nunca há senha padrão.
         return erro(503, "indisponivel", MSG_INDISPONIVEL)
+    # Bloqueado: nem olha a senha, não cria sessão e não conta como novo erro.
+    if await run_in_threadpool(banco.erros_recentes) >= MAX_ERROS:
+        return erro(429, "muitas_tentativas", MSG_MUITAS)
     try:
         corpo = await request.json()
     except Exception:
         corpo = None
     tentativa = corpo.get("senha") if isinstance(corpo, dict) else None
     if not senha_certa(tentativa, senha):
+        await run_in_threadpool(banco.registrar_erro)
         return erro(401, "senha_incorreta", MSG_SENHA)
 
     # Valor sorteado: vai para o cookie. No banco vai só o hash e o vencimento.
