@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { inscrever } from "../api.js";
 import Convite from "./Convite.jsx";
+import { comEntrada } from "../entrada.js";
 
 // Texto de cada resultado (do briefing)
 const MENSAGENS = {
@@ -57,6 +58,9 @@ export default function Formulario({ entrada = {} }) {
         {enviando ? "Enviando..." : "Quero entrar na lista"}
       </button>
       <p className="aviso">Usaremos seu e-mail só para avisar sobre o lançamento.</p>
+      <p className="aviso">
+        <a className="link-discreto" href={comEntrada("/privacidade")}>Privacidade</a>
+      </p>
       <p
         className={"mensagem " + (resultado === "sucesso" ? "sucesso" : "erro")}
         aria-live="polite"

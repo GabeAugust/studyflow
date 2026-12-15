@@ -1,18 +1,22 @@
 import { useEffect } from "react";
 import Inicio from "./paginas/Inicio.jsx";
 import Painel from "./paginas/Painel.jsx";
+import Privacidade from "./paginas/Privacidade.jsx";
 
 // Escolhe a página pelo endereço, sem biblioteca de rotas.
-// /painel e /painel/ abrem o painel; qualquer outro endereço abre a inicial.
+// /painel abre o painel, /privacidade a privacidade (com ou sem "/" no fim); o resto abre a inicial.
 export default function App() {
   const ehPainel = /^\/painel\/?$/.test(window.location.pathname);
+  const ehPrivacidade = /^\/privacidade\/?$/.test(window.location.pathname);
 
   // O título da aba muda conforme a página
   useEffect(() => {
-    document.title = ehPainel
-      ? "Painel da lista de espera"
-      : "StudyFlow: seus estudos de TI organizados";
-  }, [ehPainel]);
+    if (ehPainel) document.title = "Painel da lista de espera";
+    else if (ehPrivacidade) document.title = "Privacidade no StudyFlow";
+    else document.title = "StudyFlow: seus estudos de TI organizados";
+  }, [ehPainel, ehPrivacidade]);
 
-  return ehPainel ? <Painel /> : <Inicio />;
+  if (ehPainel) return <Painel />;
+  if (ehPrivacidade) return <Privacidade />;
+  return <Inicio />;
 }
