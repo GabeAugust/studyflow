@@ -44,7 +44,12 @@ export async function lerPainel() {
     const diaValido = (d) =>
       d !== null && typeof d === "object" && /^\d{4}-\d{2}-\d{2}$/.test(d.dia) && Number.isInteger(d.total) && d.total >= 0;
     if (!Array.isArray(dias) || !dias.every(diaValido)) return { estado: "falha" };
-    return { estado: "ok", total: dados.total, dias };
+    // origens: objeto com as 4 chaves, cada uma um inteiro >= 0. Senão, falha.
+    const origens = dados.origens;
+    const ok = origens !== null && typeof origens === "object" &&
+      ["linkedin", "instagram", "indicacao", "direto"].every((k) => Number.isInteger(origens[k]) && origens[k] >= 0);
+    if (!ok) return { estado: "falha" };
+    return { estado: "ok", total: dados.total, dias, origens };
   } catch {
     return { estado: "falha" }; // sem conexão ou resposta que não é JSON
   }
