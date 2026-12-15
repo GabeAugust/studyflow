@@ -292,7 +292,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
-| 25 | API: entrada no painel com senha | Dev Back | 15 | fazendo | — |
+| 25 | API: entrada no painel com senha | Dev Back | 15 | em teste | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
 | 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
 | 27 | API: números do painel | Dev Back | 26 | a fazer | — |
 | 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
