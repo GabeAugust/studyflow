@@ -23,6 +23,15 @@ const ORIGENS = [
   ["direto", "Direto"],
 ];
 
+// Respostas da pergunta opcional, na ordem da tela, com os nomes do briefing
+const ESTUDOS = [
+  ["faculdade", "Faculdade"],
+  ["curso_tecnico", "Curso técnico"],
+  ["bootcamp", "Bootcamp"],
+  ["conta_propria", "Por conta própria"],
+  ["sem_resposta", "Sem resposta"],
+];
+
 export default function Painel() {
   // carregando | senha (formulário) | ok (mostra o total) | erro (só o texto)
   const [tela, setTela] = useState("carregando");
@@ -31,6 +40,7 @@ export default function Painel() {
   const [dias, setDias] = useState([]); // inscritos por dia, do mais novo ao mais antigo
   const [origens, setOrigens] = useState(null); // {linkedin, instagram, indicacao, direto}
   const [indicacoes, setIndicacoes] = useState(null); // {inscritos, pessoas}
+  const [estudos, setEstudos] = useState(null); // {faculdade, curso_tecnico, ...}
   const [enviando, setEnviando] = useState(false);
   const campoSenha = useRef(null); // a senha fica só no campo, nunca em estado
 
@@ -42,18 +52,21 @@ export default function Painel() {
       setDias(r.dias);
       setOrigens(r.origens);
       setIndicacoes(r.indicacoes);
+      setEstudos(r.estudos);
       setTela("ok");
     } else if (r.estado === "falha") {
       setTotal(null);
       setDias([]);
       setOrigens(null);
       setIndicacoes(null);
+      setEstudos(null);
       setTela("erro");
     } else {
       setTotal(null);
       setDias([]);
       setOrigens(null);
       setIndicacoes(null);
+      setEstudos(null);
       setTela("senha");
       if (r.estado === "acesso_terminou") setAviso("acesso_terminou");
     }
@@ -90,6 +103,7 @@ export default function Painel() {
     setDias([]);
     setOrigens(null);
     setIndicacoes(null);
+    setEstudos(null);
     setAviso(null);
     setTela("senha");
   }
@@ -146,6 +160,20 @@ export default function Painel() {
                       <span>Pessoas que indicaram alguém</span>
                       <strong>{indicacoes.pessoas}</strong>
                     </li>
+                  </ul>
+                </section>
+              )}
+              {/* Sempre as 5 linhas (também com 0). Sem inscritos, o bloco não aparece. */}
+              {total > 0 && estudos && (
+                <section className="bloco-lista" aria-labelledby="estudos-titulo">
+                  <h2 id="estudos-titulo">O que estudam</h2>
+                  <ul>
+                    {ESTUDOS.map(([chave, nome]) => (
+                      <li key={chave}>
+                        <span>{nome}</span>
+                        <strong>{estudos[chave]}</strong>
+                      </li>
+                    ))}
                   </ul>
                 </section>
               )}
