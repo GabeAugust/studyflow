@@ -169,3 +169,22 @@ def apagar_inscrito(email):
         falhou(e)
     finally:
         conn.close()
+
+
+def total_de_convites(codigo):
+    """Quantos inscritos entraram pelo convite desse código.
+    Devolve None se o código não está na lista (por exemplo, a pessoa apagou os dados)."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        linha = conn.execute(
+            """SELECT i.codigo,
+                      (SELECT COUNT(*) FROM inscritos f WHERE f.convidado_por = i.codigo)
+               FROM inscritos i WHERE i.codigo = ?""",
+            (codigo,),
+        ).fetchone()
+        return None if linha is None else linha[1]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()

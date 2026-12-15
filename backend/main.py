@@ -17,6 +17,7 @@ MSG_INVALIDO = "Confira o e-mail. O formato certo é voce@exemplo.com."
 MSG_REPETIDO = "Este e-mail já está na lista. Agora é só esperar!"
 MSG_SUCESSO = "Pronto, você está na lista! Vamos avisar por e-mail quando o StudyFlow chegar."
 MSG_EXCLUIDO = "Pronto. Se este e-mail estava na lista, os dados foram apagados."
+MSG_SEM_CONVITE = "Não encontramos este convite. Confira o link."
 MSG_INDISPONIVEL = "Não foi possível fazer sua inscrição. Tente de novo em instantes."
 
 
@@ -111,3 +112,23 @@ async def excluir(request: Request):
     await run_in_threadpool(banco.apagar_inscrito, email)
     # A resposta é igual esteja o e-mail na lista ou não. O e-mail não vai para o registro.
     return {"mensagem": MSG_EXCLUIDO}
+
+
+@app.post("/api/convites")
+async def consultar_convites(request: Request):
+    # Qualquer coisa fora do formato de uma chave (32 caracteres de URL segura) é 404.
+    # Isso também recusa o código público (16 caracteres) no lugar da chave.
+    try:
+        corpo = await request.json()
+    except Exception:
+        return erro(404, "convite_nao_encontrado", MSG_SEM_CONVITE)
+    chave = corpo.get("chave") if isinstance(corpo, dict) else None
+    if not isinstance(chave, str) or not re.fullmatch(r"[A-Za-z0-9_-]{32}", chave):
+        return erro(404, "convite_nao_encontrado", MSG_SEM_CONVITE)
+
+    codigo = banco.codigo_da_chave(chave)
+    total = await run_in_threadpool(banco.total_de_convites, codigo)
+    if total is None:
+        return erro(404, "convite_nao_encontrado", MSG_SEM_CONVITE)
+    # Só o código e o total: nunca e-mail nem a chave.
+    return {"codigo": codigo, "total": total}
