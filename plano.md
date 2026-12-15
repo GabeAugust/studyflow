@@ -288,8 +288,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 21 | Página de privacidade | Dev Front | 18 | pronta | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
 | 22 | Formulário de exclusão | Dev Front | 16, 21 | pronta | [#22](https://github.com/GabeAugust/studyflow/pull/22) |
 | 19 | Página "Seus convites" | Dev Front | 14, 22 | pronta | [#24](https://github.com/GabeAugust/studyflow/pull/24) |
-| 35 | Aviso só para convite que existe | Dev Front | 34, 19 | em teste | [#26](https://github.com/GabeAugust/studyflow/pull/26) |
-| 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
+| 35 | Aviso só para convite que existe | Dev Front | 34, 19 | pronta | [#26](https://github.com/GabeAugust/studyflow/pull/26) |
+| 20 | Pergunta opcional | Dev Front | 15, 35 | fazendo | — |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
 | 25 | API: entrada no painel com senha | Dev Back | 15 | pronta | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
@@ -614,9 +614,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Convite de alguém na lista mostra o aviso.
-- [ ] Código que não existe não mostra o aviso, e a inscrição grava `direto`.
-- [ ] Com a API parada, não há aviso, e o formulário funciona como antes.
+- [x] Convite de alguém na lista mostra o aviso.
+- [x] Código que não existe não mostra o aviso, e a inscrição grava `direto`.
+- [x] Com a API parada, não há aviso, e o formulário funciona como antes.
 
 #### 20. Pergunta opcional
 
