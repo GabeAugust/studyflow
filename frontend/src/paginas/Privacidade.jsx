@@ -1,4 +1,5 @@
 import Rodape from "../componentes/Rodape.jsx";
+import ApagarDados from "../componentes/ApagarDados.jsx";
 import { comEntrada } from "../entrada.js";
 
 // Página de privacidade (texto do briefing 6.6, sem a parte da exclusão)
@@ -28,9 +29,13 @@ export default function Privacidade() {
         <p>Os dados ficam em serviços de hospedagem e de banco de dados contratados para manter o site no ar. Só a equipe do projeto tem acesso à lista.</p>
         <p>A hospedagem também pode registrar dados técnicos de acesso, como o endereço IP, para manter o site seguro e funcionando. Não usamos cookies para medir visitas.</p>
 
+        <h2>Como pedir a exclusão</h2>
+        <p>Digite abaixo o e-mail que você usou na inscrição. Apagamos seus dados da lista na hora.</p>
+        <ApagarDados />
+
         <p><a href={comEntrada("/")}>Voltar ao início</a></p>
       </main>
-      <Rodape />
+      <Rodape semPrivacidade />
     </>
   );
 }
