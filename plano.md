@@ -300,7 +300,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
 | 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
 | 32 | Painel: o que estudam | Dev Front | 31 | a fazer | — |
-| 33 | Fechar a rota aberta do total | Dev Back | 28 | fazendo | — |
+| 33 | Fechar a rota aberta do total | Dev Back | 28 | em teste | [#33](https://github.com/GabeAugust/studyflow/pull/33) |
 
 ### Etapa A: React
 
