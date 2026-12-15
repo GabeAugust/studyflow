@@ -280,7 +280,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
 | 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
 | 14 | API: consulta de convites | Dev Back | 16 | pronta | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
-| 34 | API: conferir se o convite existe | Dev Back | 14 | fazendo | — |
+| 34 | API: conferir se o convite existe | Dev Back | 14 | em teste | [#21](https://github.com/GabeAugust/studyflow/pull/21) |
 | 15 | API: resposta da pergunta | Dev Back | 34 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
