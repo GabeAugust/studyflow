@@ -15,12 +15,21 @@ function dataBrasileira(dia) {
   return `${dd}/${mes}/${ano}`;
 }
 
+// Origens na ordem da tela, com os nomes do briefing
+const ORIGENS = [
+  ["linkedin", "LinkedIn"],
+  ["instagram", "Instagram"],
+  ["indicacao", "Indicação"],
+  ["direto", "Direto"],
+];
+
 export default function Painel() {
   // carregando | senha (formulário) | ok (mostra o total) | erro (só o texto)
   const [tela, setTela] = useState("carregando");
   const [aviso, setAviso] = useState(null); // chave de AVISOS ou null
   const [total, setTotal] = useState(null);
   const [dias, setDias] = useState([]); // inscritos por dia, do mais novo ao mais antigo
+  const [origens, setOrigens] = useState(null); // {linkedin, instagram, indicacao, direto}
   const [enviando, setEnviando] = useState(false);
   const campoSenha = useRef(null); // a senha fica só no campo, nunca em estado
 
@@ -30,14 +39,17 @@ export default function Painel() {
     if (r.estado === "ok") {
       setTotal(r.total);
       setDias(r.dias);
+      setOrigens(r.origens);
       setTela("ok");
     } else if (r.estado === "falha") {
       setTotal(null);
       setDias([]);
+      setOrigens(null);
       setTela("erro");
     } else {
       setTotal(null);
       setDias([]);
+      setOrigens(null);
       setTela("senha");
       if (r.estado === "acesso_terminou") setAviso("acesso_terminou");
     }
@@ -72,6 +84,7 @@ export default function Painel() {
     await sairDoPainel();
     setTotal(null); // sem números na tela
     setDias([]);
+    setOrigens(null);
     setAviso(null);
     setTela("senha");
   }
@@ -89,13 +102,27 @@ export default function Painel() {
               {total === 0 && <p className="texto">Ainda não há inscritos.</p>}
               {/* Sem inscritos, o bloco não aparece */}
               {dias.length > 0 && (
-                <section className="por-dia" aria-labelledby="por-dia-titulo">
+                <section className="bloco-lista" aria-labelledby="por-dia-titulo">
                   <h2 id="por-dia-titulo">Inscritos por dia</h2>
                   <ul>
                     {dias.map((d) => (
                       <li key={d.dia}>
                         <span>{dataBrasileira(d.dia)}</span>
                         <strong>{d.total}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {/* Sempre as 4 origens (também com 0). Sem inscritos, o bloco não aparece. */}
+              {total > 0 && origens && (
+                <section className="bloco-lista" aria-labelledby="origens-titulo">
+                  <h2 id="origens-titulo">De onde vieram</h2>
+                  <ul>
+                    {ORIGENS.map(([chave, nome]) => (
+                      <li key={chave}>
+                        <span>{nome}</span>
+                        <strong>{origens[chave]}</strong>
                       </li>
                     ))}
                   </ul>
