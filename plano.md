@@ -284,8 +284,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 15 | API: resposta da pergunta | Dev Back | 34 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
-| 21 | Página de privacidade | Dev Front | 18 | em teste | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
-| 22 | Formulário de exclusão | Dev Front | 16, 21 | a fazer | — |
+| 21 | Página de privacidade | Dev Front | 18 | pronta | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
+| 22 | Formulário de exclusão | Dev Front | 16, 21 | fazendo | — |
 | 19 | Página "Seus convites" | Dev Front | 14, 22 | a fazer | — |
 | 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
@@ -641,9 +641,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] O texto está igual ao briefing, menos a parte da exclusão.
-- [ ] Os dois links abrem a página, e "Voltar ao início" volta.
-- [ ] Ir e voltar mantém `origem` e `convite` no endereço.
+- [x] O texto está igual ao briefing, menos a parte da exclusão.
+- [x] Os dois links abrem a página, e "Voltar ao início" volta.
+- [x] Ir e voltar mantém `origem` e `convite` no endereço.
 
 #### 22. Formulário de exclusão
 
