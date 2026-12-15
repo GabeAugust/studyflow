@@ -279,12 +279,12 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
 | 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
-| 14 | API: consulta de convites | Dev Back | 16 | em teste | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
-| 34 | API: conferir se o convite existe | Dev Back | 14 | a fazer | — |
+| 14 | API: consulta de convites | Dev Back | 16 | pronta | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
+| 34 | API: conferir se o convite existe | Dev Back | 14 | fazendo | — |
 | 15 | API: resposta da pergunta | Dev Back | 34 | a fazer | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
-| 21 | Página de privacidade | Dev Front | 18 | fazendo | — |
+| 21 | Página de privacidade | Dev Front | 18 | em teste | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
 | 22 | Formulário de exclusão | Dev Front | 16, 21 | a fazer | — |
 | 19 | Página "Seus convites" | Dev Front | 14, 22 | a fazer | — |
 | 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
@@ -507,9 +507,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Com a chave certa, responde o código e o total de inscritos por ele.
-- [ ] O total sobe 1 a cada inscrição concluída pelo convite.
-- [ ] Chave errada, ou o código público no lugar dela, responde `404`.
+- [x] Com a chave certa, responde o código e o total de inscritos por ele.
+- [x] O total sobe 1 a cada inscrição concluída pelo convite.
+- [x] Chave errada, ou o código público no lugar dela, responde `404`.
 
 #### 34. API: conferir se o convite existe
 
