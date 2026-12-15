@@ -39,7 +39,12 @@ export async function lerPainel() {
     if (resposta.status !== 200) return { estado: "falha" }; // 503 ou outro status
     const dados = await resposta.json();
     if (!Number.isInteger(dados.total)) return { estado: "falha" };
-    return { estado: "ok", total: dados.total };
+    // por_dia: lista de {dia: "AAAA-MM-DD", total: n}. Qualquer outra forma é falha.
+    const dias = dados.por_dia;
+    const diaValido = (d) =>
+      d !== null && typeof d === "object" && /^\d{4}-\d{2}-\d{2}$/.test(d.dia) && Number.isInteger(d.total) && d.total >= 0;
+    if (!Array.isArray(dias) || !dias.every(diaValido)) return { estado: "falha" };
+    return { estado: "ok", total: dados.total, dias };
   } catch {
     return { estado: "falha" }; // sem conexão ou resposta que não é JSON
   }

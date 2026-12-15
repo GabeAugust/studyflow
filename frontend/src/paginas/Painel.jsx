@@ -9,11 +9,18 @@ const AVISOS = {
   falha: "Não foi possível carregar o total. Tente de novo.",
 };
 
+// "2026-12-14" vira "14/12/2026". Troca só o texto, sem new Date (o fuso não muda o dia).
+function dataBrasileira(dia) {
+  const [ano, mes, dd] = dia.split("-");
+  return `${dd}/${mes}/${ano}`;
+}
+
 export default function Painel() {
   // carregando | senha (formulário) | ok (mostra o total) | erro (só o texto)
   const [tela, setTela] = useState("carregando");
   const [aviso, setAviso] = useState(null); // chave de AVISOS ou null
   const [total, setTotal] = useState(null);
+  const [dias, setDias] = useState([]); // inscritos por dia, do mais novo ao mais antigo
   const [enviando, setEnviando] = useState(false);
   const campoSenha = useRef(null); // a senha fica só no campo, nunca em estado
 
@@ -22,12 +29,15 @@ export default function Painel() {
     setAviso(null);
     if (r.estado === "ok") {
       setTotal(r.total);
+      setDias(r.dias);
       setTela("ok");
     } else if (r.estado === "falha") {
       setTotal(null);
+      setDias([]);
       setTela("erro");
     } else {
       setTotal(null);
+      setDias([]);
       setTela("senha");
       if (r.estado === "acesso_terminou") setAviso("acesso_terminou");
     }
@@ -61,6 +71,7 @@ export default function Painel() {
   async function sair() {
     await sairDoPainel();
     setTotal(null); // sem números na tela
+    setDias([]);
     setAviso(null);
     setTela("senha");
   }
@@ -76,6 +87,20 @@ export default function Painel() {
               <p className="rotulo">Total de inscritos</p>
               <p className="numero">{total}</p>
               {total === 0 && <p className="texto">Ainda não há inscritos.</p>}
+              {/* Sem inscritos, o bloco não aparece */}
+              {dias.length > 0 && (
+                <section className="por-dia" aria-labelledby="por-dia-titulo">
+                  <h2 id="por-dia-titulo">Inscritos por dia</h2>
+                  <ul>
+                    {dias.map((d) => (
+                      <li key={d.dia}>
+                        <span>{dataBrasileira(d.dia)}</span>
+                        <strong>{d.total}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               <button type="button" className="secundario botao-sair" onClick={sair}>Sair</button>
             </>
           )}
