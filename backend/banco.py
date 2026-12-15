@@ -188,3 +188,16 @@ def total_de_convites(codigo):
         falhou(e)
     finally:
         conn.close()
+
+
+def codigo_existe(codigo):
+    """True se o código é de alguém que está na lista."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        linha = conn.execute("SELECT 1 FROM inscritos WHERE codigo = ?", (codigo,)).fetchone()
+        return linha is not None
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
