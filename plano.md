@@ -286,8 +286,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
 | 21 | Página de privacidade | Dev Front | 18 | pronta | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
-| 22 | Formulário de exclusão | Dev Front | 16, 21 | em teste | [#22](https://github.com/GabeAugust/studyflow/pull/22) |
-| 19 | Página "Seus convites" | Dev Front | 14, 22 | a fazer | — |
+| 22 | Formulário de exclusão | Dev Front | 16, 21 | pronta | [#22](https://github.com/GabeAugust/studyflow/pull/22) |
+| 19 | Página "Seus convites" | Dev Front | 14, 22 | fazendo | — |
 | 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
@@ -656,10 +656,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] "Sim, apagar" remove o e-mail da lista, e o resultado aparece.
-- [ ] "Cancelar" não apaga nada.
-- [ ] O resultado é igual para e-mail que não está na lista.
-- [ ] E-mail inválido e API parada mostram cada um o seu erro.
+- [x] "Sim, apagar" remove o e-mail da lista, e o resultado aparece.
+- [x] "Cancelar" não apaga nada.
+- [x] O resultado é igual para e-mail que não está na lista.
+- [x] E-mail inválido e API parada mostram cada um o seu erro.
 
 #### 23. Ícone do site
 
