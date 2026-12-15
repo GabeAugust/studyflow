@@ -2,7 +2,7 @@
 
 // Envia o e-mail. Devolve { resultado, codigo }.
 // resultado: "sucesso", "invalido", "repetido" ou "falha".
-// codigo: o código público do convite (só no sucesso). A chave particular não é guardada.
+// codigo e chave: só no sucesso. A chave é particular: quem chama deve guardá-la só na memória da página.
 // "entrada" pode ter "origem" e "convite" (só os que existirem no endereço).
 export async function inscrever(email, entrada = {}) {
   try {
@@ -13,7 +13,11 @@ export async function inscrever(email, entrada = {}) {
     });
     if (resposta.status === 201) {
       const dados = await resposta.json().catch(() => ({}));
-      return { resultado: "sucesso", codigo: typeof dados.codigo === "string" ? dados.codigo : null };
+      return {
+        resultado: "sucesso",
+        codigo: typeof dados.codigo === "string" ? dados.codigo : null,
+        chave: typeof dados.chave === "string" ? dados.chave : null,
+      };
     }
     if (resposta.status === 422) return { resultado: "invalido", codigo: null };
     if (resposta.status === 409) return { resultado: "repetido", codigo: null };
@@ -49,5 +53,24 @@ export async function apagarDados(email) {
     return "falha";
   } catch {
     return "falha";
+  }
+}
+
+// Consulta os convites de uma chave. A chave vai no corpo, nunca no endereço.
+// Devolve { estado: "ok", codigo, total }, { estado: "nao_encontrado" } ou { estado: "falha" }.
+export async function consultarConvites(chave) {
+  try {
+    const resposta = await fetch("/api/convites", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chave }),
+    });
+    if (resposta.status === 404) return { estado: "nao_encontrado" };
+    if (resposta.status !== 200) return { estado: "falha" }; // 503 ou outro status
+    const dados = await resposta.json();
+    if (typeof dados.codigo !== "string" || !Number.isInteger(dados.total)) return { estado: "falha" };
+    return { estado: "ok", codigo: dados.codigo, total: dados.total };
+  } catch {
+    return { estado: "falha" }; // sem conexão ou resposta que não é JSON
   }
 }
