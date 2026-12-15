@@ -30,6 +30,7 @@ export default function Painel() {
   const [total, setTotal] = useState(null);
   const [dias, setDias] = useState([]); // inscritos por dia, do mais novo ao mais antigo
   const [origens, setOrigens] = useState(null); // {linkedin, instagram, indicacao, direto}
+  const [indicacoes, setIndicacoes] = useState(null); // {inscritos, pessoas}
   const [enviando, setEnviando] = useState(false);
   const campoSenha = useRef(null); // a senha fica só no campo, nunca em estado
 
@@ -40,16 +41,19 @@ export default function Painel() {
       setTotal(r.total);
       setDias(r.dias);
       setOrigens(r.origens);
+      setIndicacoes(r.indicacoes);
       setTela("ok");
     } else if (r.estado === "falha") {
       setTotal(null);
       setDias([]);
       setOrigens(null);
+      setIndicacoes(null);
       setTela("erro");
     } else {
       setTotal(null);
       setDias([]);
       setOrigens(null);
+      setIndicacoes(null);
       setTela("senha");
       if (r.estado === "acesso_terminou") setAviso("acesso_terminou");
     }
@@ -85,6 +89,7 @@ export default function Painel() {
     setTotal(null); // sem números na tela
     setDias([]);
     setOrigens(null);
+    setIndicacoes(null);
     setAviso(null);
     setTela("senha");
   }
@@ -125,6 +130,22 @@ export default function Painel() {
                         <strong>{origens[chave]}</strong>
                       </li>
                     ))}
+                  </ul>
+                </section>
+              )}
+              {/* Só os 2 números (também com 0). Sem inscritos, o bloco não aparece. */}
+              {total > 0 && indicacoes && (
+                <section className="bloco-lista" aria-labelledby="indicacoes-titulo">
+                  <h2 id="indicacoes-titulo">Indicações</h2>
+                  <ul>
+                    <li>
+                      <span>Inscritos por indicação</span>
+                      <strong>{indicacoes.inscritos}</strong>
+                    </li>
+                    <li>
+                      <span>Pessoas que indicaram alguém</span>
+                      <strong>{indicacoes.pessoas}</strong>
+                    </li>
                   </ul>
                 </section>
               )}
