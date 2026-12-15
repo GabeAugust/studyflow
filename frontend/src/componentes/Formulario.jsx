@@ -17,7 +17,9 @@ const CODIGO_VALIDO = /^[0-9a-f]{16}$/;
 export default function Formulario({ entrada = {} }) {
   const [email, setEmail] = useState(""); // o que a pessoa digitou
   const [resultado, setResultado] = useState(null); // null ou uma chave de MENSAGENS
-  const [codigo, setCodigo] = useState(null); // código público do convite (só após o sucesso)
+  // Código público e chave do convite (só após o sucesso). Ficam só na memória da página.
+  const [codigo, setCodigo] = useState(null);
+  const [chave, setChave] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
   async function aoEnviar(evento) {
@@ -31,10 +33,14 @@ export default function Formulario({ entrada = {} }) {
     }
 
     setEnviando(true);
-    setCodigo(null); // some o bloco antigo, para não ficar com a mensagem errada
+    setCodigo(null);
+    setChave(null); // some o bloco antigo, para não ficar com a mensagem errada
     const r = await inscrever(limpo, entrada);
     setResultado(r.resultado);
-    if (r.resultado === "sucesso") setCodigo(r.codigo);
+    if (r.resultado === "sucesso") {
+      setCodigo(r.codigo);
+      setChave(r.chave);
+    }
     if (r.resultado === "sucesso") setEmail(""); // limpa o campo só no sucesso
     setEnviando(false); // volta ao normal em todos os casos
   }
@@ -67,7 +73,7 @@ export default function Formulario({ entrada = {} }) {
       >
         {resultado ? MENSAGENS[resultado] : ""}
       </p>
-      {resultado === "sucesso" && codigo && <Convite codigo={codigo} />}
+      {resultado === "sucesso" && codigo && <Convite codigo={codigo} chave={chave} />}
     </form>
   );
 }

@@ -144,3 +144,7 @@ footer :focus-visible { outline-color: #fff; }
 .confirmacao p { margin: 0 0 4px; font-weight: 600; }
 /* Botão secundário: contorno índigo, texto azul-noite */
 button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5; }
+
+/* Página "Seus convites": o bloco do convite dentro do cartão, sem a linha de cima */
+.form-convites .convite { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-convites a, .convite a { color: #0F172A; }
