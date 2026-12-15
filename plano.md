@@ -282,7 +282,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
 | 14 | API: consulta de convites | Dev Back | 16 | pronta | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
 | 34 | API: conferir se o convite existe | Dev Back | 14 | pronta | [#21](https://github.com/GabeAugust/studyflow/pull/21) |
-| 15 | API: resposta da pergunta | Dev Back | 34 | em teste | [#23](https://github.com/GabeAugust/studyflow/pull/23) |
+| 15 | API: resposta da pergunta | Dev Back | 34 | pronta | [#23](https://github.com/GabeAugust/studyflow/pull/23) |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
 | 21 | Página de privacidade | Dev Front | 18 | pronta | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
@@ -292,7 +292,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
-| 25 | API: entrada no painel com senha | Dev Back | 15 | a fazer | — |
+| 25 | API: entrada no painel com senha | Dev Back | 15 | fazendo | — |
 | 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
 | 27 | API: números do painel | Dev Back | 26 | a fazer | — |
 | 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
@@ -536,9 +536,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] As 4 opções são salvas.
-- [ ] Um segundo envio troca a resposta, sem criar outra.
-- [ ] Opção desconhecida responde `422`, e chave errada responde `404`.
+- [x] As 4 opções são salvas.
+- [x] Um segundo envio troca a resposta, sem criar outra.
+- [x] Opção desconhecida responde `422`, e chave errada responde `404`.
 
 #### 16. API: exclusão de dados
 
