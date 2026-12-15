@@ -148,3 +148,13 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
 /* Página "Seus convites": o bloco do convite dentro do cartão, sem a linha de cima */
 .form-convites .convite { margin-top: 0; padding-top: 0; border-top: 0; }
 .form-convites a, .convite a { color: #0F172A; }
+
+/* Pergunta opcional (dentro do cartão do formulário) */
+.pergunta { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(15, 23, 42, 0.12); }
+.pergunta fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.pergunta legend { font-size: 1.15rem; font-weight: 700; line-height: 1.25; padding: 0; margin-bottom: 8px; }
+.pergunta p { margin: 0 0 12px; }
+.pergunta .opcao { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; }
+.pergunta .opcao input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #4F46E5; }
+.pergunta button { margin-bottom: 8px; }
+.pergunta button[aria-disabled="true"] { cursor: not-allowed; }
