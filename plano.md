@@ -299,7 +299,7 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 29 | Painel: inscritos por dia | Dev Front | 28 | pronta | [#34](https://github.com/GabeAugust/studyflow/pull/34) |
 | 30 | Painel: de onde vieram | Dev Front | 29 | pronta | [#35](https://github.com/GabeAugust/studyflow/pull/35) |
 | 31 | Painel: indicações | Dev Front | 30 | pronta | [#36](https://github.com/GabeAugust/studyflow/pull/36) |
-| 32 | Painel: o que estudam | Dev Front | 31 | em teste | [#37](https://github.com/GabeAugust/studyflow/pull/37) |
+| 32 | Painel: o que estudam | Dev Front | 31 | pronta | [#37](https://github.com/GabeAugust/studyflow/pull/37) |
 | 33 | Fechar a rota aberta do total | Dev Back | 28 | pronta | [#33](https://github.com/GabeAugust/studyflow/pull/33) |
 
 ### Etapa A: React
@@ -798,8 +798,8 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] As 4 opções e "Sem resposta" aparecem, também quando o número é 0.
-- [ ] A soma é igual ao total de inscritos.
+- [x] As 4 opções e "Sem resposta" aparecem, também quando o número é 0.
+- [x] A soma é igual ao total de inscritos.
 
 #### 33. Fechar a rota aberta do total
 
