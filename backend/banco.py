@@ -238,12 +238,13 @@ def guardar_resposta(codigo, resposta):
 
 
 def criar_sessao(hash_sessao, vence_em):
-    """Guarda a sessão (só o hash) e apaga as já vencidas."""
+    """Guarda a sessão (só o hash). Apaga só as vencidas há mais de 7 dias (a vida do cookie),
+    para a API ainda saber dizer "acesso terminou" depois que a sessão vence."""
     criar_tabela()
     conn = conectar()
     try:
-        agora = datetime.now(timezone.utc).isoformat()
-        conn.execute("DELETE FROM sessoes WHERE vence_em < ?", (agora,))
+        limite = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        conn.execute("DELETE FROM sessoes WHERE vence_em < ?", (limite,))
         conn.execute("INSERT INTO sessoes (hash, vence_em) VALUES (?, ?)", (hash_sessao, vence_em))
         conn.commit()
     except Exception as e:
@@ -287,6 +288,31 @@ def registrar_erro():
     try:
         conn.execute("INSERT INTO tentativas (feito_em) VALUES (?)", (datetime.now(timezone.utc).isoformat(),))
         conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def vencimento_da_sessao(hash_sessao):
+    """Quando a sessão vence (texto UTC), ou None se ela não existe."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        linha = conn.execute("SELECT vence_em FROM sessoes WHERE hash = ?", (hash_sessao,)).fetchone()
+        return None if linha is None else linha[0]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def dados_do_painel():
+    """Linhas para o painel: (criado_em, origem, convidado_por, resposta). Sem e-mail nem código."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        return conn.execute("SELECT criado_em, origem, convidado_por, resposta FROM inscritos").fetchall()
     except Exception as e:
         falhou(e)
     finally:
