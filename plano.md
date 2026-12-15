@@ -292,8 +292,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
 | 23 | Ícone do site | Dev Front | 20 | a fazer | — |
 | 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
-| 25 | API: entrada no painel com senha | Dev Back | 15 | em teste | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
-| 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
+| 25 | API: entrada no painel com senha | Dev Back | 15 | pronta | [#25](https://github.com/GabeAugust/studyflow/pull/25) |
+| 26 | API: limite de tentativas | Dev Back | 25 | fazendo | — |
 | 27 | API: números do painel | Dev Back | 26 | a fazer | — |
 | 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
 | 29 | Painel: inscritos por dia | Dev Front | 28 | a fazer | — |
@@ -698,12 +698,12 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Senha certa responde `204` com o cookie da seção 7.3.
-- [ ] Senha errada ou vazia responde `401`.
-- [ ] Sem `PAINEL_SENHA`, a resposta é `503`.
-- [ ] Sair apaga a sessão no banco.
+- [x] Senha certa responde `204` com o cookie da seção 7.3.
+- [x] Senha errada ou vazia responde `401`.
+- [x] Sem `PAINEL_SENHA`, a resposta é `503`.
+- [x] Sair apaga a sessão no banco.
 
-**Antes do merge:** avisar o Gabriel e esperar a resposta, porque ele vai trocar a senha do painel na Vercel.
+Situação: o Gabriel liberou a publicação sem trocar a senha. No endereço público, a senha vazia responde `401`: a variável `PAINEL_SENHA` está configurada.
 
 #### 26. API: limite de tentativas
 
