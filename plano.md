@@ -296,8 +296,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 26 | API: limite de tentativas | Dev Back | 25 | pronta | [#27](https://github.com/GabeAugust/studyflow/pull/27) |
 | 27 | API: números do painel | Dev Back | 26 | pronta | [#29](https://github.com/GabeAugust/studyflow/pull/29) |
 | 28 | Tela de senha do painel | Dev Front | 24, 27 | pronta | [#32](https://github.com/GabeAugust/studyflow/pull/32) |
-| 29 | Painel: inscritos por dia | Dev Front | 28 | em teste | [#34](https://github.com/GabeAugust/studyflow/pull/34) |
-| 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
+| 29 | Painel: inscritos por dia | Dev Front | 28 | pronta | [#34](https://github.com/GabeAugust/studyflow/pull/34) |
+| 30 | Painel: de onde vieram | Dev Front | 29 | fazendo | — |
 | 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
 | 32 | Painel: o que estudam | Dev Front | 31 | a fazer | — |
 | 33 | Fechar a rota aberta do total | Dev Back | 28 | pronta | [#33](https://github.com/GabeAugust/studyflow/pull/33) |
@@ -759,8 +759,8 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os dias e os totais são iguais aos da API, do mais novo para o mais antigo.
-- [ ] O bloco é legível em 360 px, sem rolagem horizontal.
+- [x] Os dias e os totais são iguais aos da API, do mais novo para o mais antigo.
+- [x] O bloco é legível em 360 px, sem rolagem horizontal.
 
 #### 30. Painel: de onde vieram
 
