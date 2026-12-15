@@ -201,3 +201,18 @@ def codigo_existe(codigo):
         falhou(e)
     finally:
         conn.close()
+
+
+def guardar_resposta(codigo, resposta):
+    """Grava (ou troca) a resposta de quem tem esse código.
+    Devolve False se o código não está na lista."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        cur = conn.execute("UPDATE inscritos SET resposta = ? WHERE codigo = ?", (resposta, codigo))
+        conn.commit()
+        return cur.rowcount > 0
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
