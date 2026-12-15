@@ -186,6 +186,7 @@ Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do b
 - `origem` gravada, nesta ordem: `convite` existente → `indicacao`; `origem` igual a `linkedin` ou `instagram` → esse valor; qualquer outro caso → `direto`. Valor estranho nunca impede a inscrição.
 - A chave e o e-mail vão sempre no corpo do pedido, nunca no endereço, para não aparecerem em registros de acesso.
 - Excluir uma pessoa mantém os amigos que ela convidou, com a origem `indicacao`.
+- Banco fora do ar: todas as rotas respondem `503` `indisponivel` com o mesmo texto. Cada tela mostra o seu próprio texto de falha, do briefing, e não usa a `mensagem` do `503`.
 - `convite-existe` responde só sim ou não. Nunca mostra e-mail, total ou qualquer dado de quem convida.
 
 ### 7.3 Painel com senha
@@ -280,12 +281,12 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
 | 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
 | 14 | API: consulta de convites | Dev Back | 16 | pronta | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
-| 34 | API: conferir se o convite existe | Dev Back | 14 | em teste | [#21](https://github.com/GabeAugust/studyflow/pull/21) |
-| 15 | API: resposta da pergunta | Dev Back | 34 | a fazer | — |
+| 34 | API: conferir se o convite existe | Dev Back | 14 | pronta | [#21](https://github.com/GabeAugust/studyflow/pull/21) |
+| 15 | API: resposta da pergunta | Dev Back | 34 | fazendo | — |
 | 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
 | 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
 | 21 | Página de privacidade | Dev Front | 18 | pronta | [#20](https://github.com/GabeAugust/studyflow/pull/20) |
-| 22 | Formulário de exclusão | Dev Front | 16, 21 | fazendo | — |
+| 22 | Formulário de exclusão | Dev Front | 16, 21 | em teste | [#22](https://github.com/GabeAugust/studyflow/pull/22) |
 | 19 | Página "Seus convites" | Dev Front | 14, 22 | a fazer | — |
 | 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
 | 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
@@ -521,9 +522,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Código de alguém na lista responde `{"existe": true}`.
-- [ ] Código que não existe, de quem apagou os dados, com formato errado ou JSON quebrado responde `{"existe": false}`.
-- [ ] A resposta não traz nenhum outro dado.
+- [x] Código de alguém na lista responde `{"existe": true}`.
+- [x] Código que não existe, de quem apagou os dados, com formato errado ou JSON quebrado responde `{"existe": false}`.
+- [x] A resposta não traz nenhum outro dado.
 
 #### 15. API: resposta da pergunta
 
