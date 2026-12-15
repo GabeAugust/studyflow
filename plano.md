@@ -298,8 +298,8 @@ Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
 | 28 | Tela de senha do painel | Dev Front | 24, 27 | pronta | [#32](https://github.com/GabeAugust/studyflow/pull/32) |
 | 29 | Painel: inscritos por dia | Dev Front | 28 | pronta | [#34](https://github.com/GabeAugust/studyflow/pull/34) |
 | 30 | Painel: de onde vieram | Dev Front | 29 | pronta | [#35](https://github.com/GabeAugust/studyflow/pull/35) |
-| 31 | Painel: indicações | Dev Front | 30 | em teste | [#36](https://github.com/GabeAugust/studyflow/pull/36) |
-| 32 | Painel: o que estudam | Dev Front | 31 | a fazer | — |
+| 31 | Painel: indicações | Dev Front | 30 | pronta | [#36](https://github.com/GabeAugust/studyflow/pull/36) |
+| 32 | Painel: o que estudam | Dev Front | 31 | fazendo | — |
 | 33 | Fechar a rota aberta do total | Dev Back | 28 | pronta | [#33](https://github.com/GabeAugust/studyflow/pull/33) |
 
 ### Etapa A: React
@@ -785,8 +785,8 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os dois números são iguais aos da API.
-- [ ] Nenhum nome, e-mail ou código aparece.
+- [x] Os dois números são iguais aos da API.
+- [x] Nenhum nome, e-mail ou código aparece.
 
 #### 32. Painel: o que estudam
 
