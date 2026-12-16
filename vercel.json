@@ -8,6 +8,13 @@
       "excludeFiles": "{frontend/**,node_modules/**,**/node_modules/**,**/tests/**,**/test_*.py,.venv/**,**/*.db}"
     }
   },
+  "redirects": [
+    {
+      "source": "/((?!painel/?$|api/painel|assets/).*)",
+      "destination": "https://studyflow-app-gamma.vercel.app/$1",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/painel", "destination": "/index.html" },
